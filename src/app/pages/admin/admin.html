@@ -1,0 +1,435 @@
+<!-- ==================== HEADER ==================== -->
+<header class="admin-header">
+  <div class="admin-header-left">
+    <button class="sidebar-toggle" id="sidebarToggle">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="admin-brand">
+      <span class="admin-brand-name">Don Appetite</span>
+      <span class="admin-brand-tag">Panel Administrativo</span>
+    </div>
+  </div>
+  <div class="admin-header-right">
+    <div class="admin-header-user">
+      <ion-icon name="person-circle-outline"></ion-icon>
+      <div>
+        <span class="admin-header-nombre" id="headerNombre">—</span>
+        <span class="admin-header-rol">Administrador</span>
+      </div>
+    </div>
+    <div class="admin-header-actions">
+      <a routerLink="/reservaciones" class="admin-header-btn">
+        <ion-icon name="calendar-outline"></ion-icon>
+        <span>Reservaciones</span>
+      </a>
+      <a routerLink="/inicio" class="admin-header-btn">
+        <ion-icon name="home-outline"></ion-icon>
+        <span>Inicio</span>
+      </a>
+      <button class="admin-header-btn admin-header-btn--logout" id="headerLogout">
+        <ion-icon name="log-out-outline"></ion-icon>
+        <span>Salir</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== LAYOUT ==================== -->
+<div class="admin-layout">
+
+  <!-- ==================== SIDEBAR ==================== -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <nav class="sidebar-nav">
+      <button class="sidebar-nav-item active" data-panel="dashboard">
+        <ion-icon name="grid-outline"></ion-icon>
+        <span>Dashboard</span>
+      </button>
+      <button class="sidebar-nav-item" data-panel="reservaciones">
+        <ion-icon name="calendar-outline"></ion-icon>
+        <span>Reservaciones</span>
+        <span class="sidebar-badge" id="badgePendientes">0</span>
+      </button>
+      <button class="sidebar-nav-item" data-panel="clientes">
+        <ion-icon name="people-outline"></ion-icon>
+        <span>Clientes</span>
+        <span class="sidebar-badge sidebar-badge--neutral" id="badgeClientes">0</span>
+      </button>
+      <button class="sidebar-nav-item" data-panel="resenas">
+        <ion-icon name="star-outline"></ion-icon>
+        <span>Reseñas</span>
+        <span class="sidebar-badge sidebar-badge--neutral" id="badgeResenas">0</span>
+      </button>
+      <button class="sidebar-nav-item" data-panel="estadisticas">
+        <ion-icon name="bar-chart-outline"></ion-icon>
+        <span>Estadísticas</span>
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-footer-info">
+        <ion-icon name="shield-checkmark-outline"></ion-icon>
+        <span>Acceso exclusivo</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
+  <main class="admin-main" id="adminMain">
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- DASHBOARD -->
+    <section class="admin-panel active" id="panelDashboard">
+      <div class="panel-header">
+        <div>
+          <h1 class="panel-title">Dashboard</h1>
+          <p class="panel-subtitle">Resumen general de Don Appetite</p>
+        </div>
+        <div class="panel-header-actions">
+          <span class="panel-date" id="panelDate"></span>
+          <button class="btn-refresh" id="btnRefresh">
+            <ion-icon name="refresh-outline"></ion-icon>
+          </button>
+        </div>
+      </div>
+
+      <div class="metrics-grid" id="metricsGrid">
+        <div class="metric-card metric-card--gold">
+          <div class="metric-icon"><ion-icon name="calendar-outline"></ion-icon></div>
+          <div class="metric-body">
+            <span class="metric-label">Total reservaciones</span>
+            <span class="metric-value" id="mTotalRes">0</span>
+          </div>
+        </div>
+        <div class="metric-card metric-card--orange">
+          <div class="metric-icon"><ion-icon name="time-outline"></ion-icon></div>
+          <div class="metric-body">
+            <span class="metric-label">Pendientes</span>
+            <span class="metric-value" id="mPendientes">0</span>
+          </div>
+        </div>
+        <div class="metric-card metric-card--green">
+          <div class="metric-icon"><ion-icon name="checkmark-circle-outline"></ion-icon></div>
+          <div class="metric-body">
+            <span class="metric-label">Confirmadas</span>
+            <span class="metric-value" id="mConfirmadas">0</span>
+          </div>
+        </div>
+        <div class="metric-card metric-card--red">
+          <div class="metric-icon"><ion-icon name="close-circle-outline"></ion-icon></div>
+          <div class="metric-body">
+            <span class="metric-label">Canceladas</span>
+            <span class="metric-value" id="mCanceladas">0</span>
+          </div>
+        </div>
+        <div class="metric-card metric-card--blue">
+          <div class="metric-icon"><ion-icon name="people-outline"></ion-icon></div>
+          <div class="metric-body">
+            <span class="metric-label">Clientes registrados</span>
+            <span class="metric-value" id="mClientes">0</span>
+          </div>
+        </div>
+        <div class="metric-card metric-card--purple">
+          <div class="metric-icon"><ion-icon name="star-outline"></ion-icon></div>
+          <div class="metric-body">
+            <span class="metric-label">Calificación promedio</span>
+            <span class="metric-value" id="mPromedio">—</span>
+          </div>
+        </div>
+        <div class="metric-card metric-card--teal">
+          <div class="metric-icon"><ion-icon name="chatbubble-outline"></ion-icon></div>
+          <div class="metric-body">
+            <span class="metric-label">Reseñas publicadas</span>
+            <span class="metric-value" id="mResenas">0</span>
+          </div>
+        </div>
+        <div class="metric-card metric-card--olive">
+          <div class="metric-icon"><ion-icon name="person-add-outline"></ion-icon></div>
+          <div class="metric-body">
+            <span class="metric-label">Nuevos hoy</span>
+            <span class="metric-value" id="mNuevosHoy">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3>Reservaciones recientes</h3>
+            <button class="dash-link" data-goto="reservaciones">Ver todas →</button>
+          </div>
+          <div class="dash-card-body" id="dashResRecientes"></div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3>Últimas reseñas</h3>
+            <button class="dash-link" data-goto="resenas">Ver todas →</button>
+          </div>
+          <div class="dash-card-body" id="dashResenas"></div>
+        </div>
+      </div>
+
+      <div class="dash-card dash-card--full">
+        <div class="dash-card-header">
+          <h3>Distribución de reservaciones por estado</h3>
+        </div>
+        <div class="dash-card-body">
+          <div class="donut-section" id="donutSection"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESERVACIONES -->
+    <section class="admin-panel" id="panelReservaciones">
+      <div class="panel-header">
+        <div>
+          <h1 class="panel-title">Reservaciones</h1>
+          <p class="panel-subtitle">Gestión completa de todas las reservaciones</p>
+        </div>
+        <div class="panel-header-actions">
+          <button class="btn-refresh" id="btnRefreshRes">
+            <ion-icon name="refresh-outline"></ion-icon>
+          </button>
+        </div>
+      </div>
+      <div class="table-controls">
+        <div class="table-filters">
+          <button class="tfilter active" data-status="all">Todas</button>
+          <button class="tfilter" data-status="pendiente">
+            <span class="tfilter-dot dot--orange"></span>Pendientes
+          </button>
+          <button class="tfilter" data-status="confirmada">
+            <span class="tfilter-dot dot--green"></span>Confirmadas
+          </button>
+          <button class="tfilter" data-status="cancelada">
+            <span class="tfilter-dot dot--red"></span>Canceladas
+          </button>
+        </div>
+        <div class="table-search">
+          <ion-icon name="search-outline"></ion-icon>
+          <input type="text" id="searchRes" placeholder="Buscar por nombre, folio o teléfono…">
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Folio</th>
+              <th>Cliente</th>
+              <th>Fecha</th>
+              <th>Hora</th>
+              <th>Personas</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyReservaciones"></tbody>
+        </table>
+        <div class="table-empty" id="emptyReservaciones" style="display:none">
+          <ion-icon name="calendar-outline"></ion-icon>
+          <p>No hay reservaciones en esta categoría</p>
+        </div>
+      </div>
+      <p class="table-count" id="tableResCount"></p>
+    </section>
+
+    <!-- CLIENTES -->
+    <section class="admin-panel" id="panelClientes">
+      <div class="panel-header">
+        <div>
+          <h1 class="panel-title">Clientes</h1>
+          <p class="panel-subtitle">Gestión de clientes registrados</p>
+        </div>
+        <div class="panel-header-actions">
+          <button class="btn-refresh" id="btnRefreshCli">
+            <ion-icon name="refresh-outline"></ion-icon>
+          </button>
+        </div>
+      </div>
+      <div class="metrics-grid metrics-grid--sm" id="clientesMetrics" style="margin-bottom:20px"></div>
+      <div class="table-controls">
+        <div class="table-filters">
+          <button class="tfilter active" data-cli-filter="all">Todos</button>
+          <button class="tfilter" data-cli-filter="activos">Con reservaciones</button>
+          <button class="tfilter" data-cli-filter="resenadores">Con reseñas</button>
+          <button class="tfilter" data-cli-filter="inactivos">Sin actividad</button>
+        </div>
+        <div class="table-search">
+          <ion-icon name="search-outline"></ion-icon>
+          <input type="text" id="searchClientes" placeholder="Buscar por nombre o correo…">
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Cliente</th>
+              <th>Reservaciones</th>
+              <th>Reseñas</th>
+              <th>Última actividad</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyClientes"></tbody>
+        </table>
+        <div class="table-empty" id="emptyClientes" style="display:none">
+          <ion-icon name="people-outline"></ion-icon>
+          <p>No hay clientes en esta categoría</p>
+        </div>
+      </div>
+      <p class="table-count" id="tableClientesCount"></p>
+    </section>
+
+    <!-- MODAL PERFIL CLIENTE -->
+    <div class="admin-overlay" id="clienteOverlay">
+      <div class="admin-modal admin-modal--lg">
+        <div class="admin-modal-header">
+          <h3 class="admin-modal-title" id="clienteModalTitle">Perfil del cliente</h3>
+          <button class="admin-modal-close" id="clienteClose">
+            <ion-icon name="close-outline"></ion-icon>
+          </button>
+        </div>
+        <div class="admin-modal-body" id="clienteModalBody"></div>
+        <div class="admin-modal-footer">
+          <button class="admin-btn admin-btn--secondary" id="clienteCerrar">Cerrar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESEÑAS -->
+    <section class="admin-panel" id="panelResenas">
+      <div class="panel-header">
+        <div>
+          <h1 class="panel-title">Reseñas</h1>
+          <p class="panel-subtitle">Moderación de todas las reseñas publicadas</p>
+        </div>
+      </div>
+      <div class="reviews-admin-summary" id="reviewsAdminSummary"></div>
+      <div class="table-controls">
+        <div class="table-filters">
+          <button class="tfilter active" data-stars="all">Todas</button>
+          <button class="tfilter" data-stars="5">★★★★★</button>
+          <button class="tfilter" data-stars="4">★★★★</button>
+          <button class="tfilter" data-stars="3">★★★</button>
+          <button class="tfilter" data-stars="1-2">1–2★</button>
+        </div>
+        <div class="table-search">
+          <ion-icon name="search-outline"></ion-icon>
+          <input type="text" id="searchResenas" placeholder="Buscar por platillo o autor…">
+        </div>
+      </div>
+      <div class="reviews-admin-list" id="reviewsAdminList"></div>
+      <div class="table-empty" id="emptyResenas" style="display:none">
+        <ion-icon name="star-outline"></ion-icon>
+        <p>No hay reseñas en esta categoría</p>
+      </div>
+      <p class="table-count" id="tableResenasCount"></p>
+    </section>
+
+    <!-- ESTADÍSTICAS -->
+    <section class="admin-panel" id="panelEstadisticas">
+      <div class="panel-header">
+        <div>
+          <h1 class="panel-title">Estadísticas</h1>
+          <p class="panel-subtitle">Análisis y métricas del restaurante</p>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card stat-card--full">
+          <h3 class="stat-title">Reservaciones por día de la semana</h3>
+          <div class="bar-chart" id="chartDias"></div>
+        </div>
+        <div class="stat-card">
+          <h3 class="stat-title">Reservaciones por hora</h3>
+          <div class="bar-chart bar-chart--sm" id="chartHoras"></div>
+        </div>
+        <div class="stat-card">
+          <h3 class="stat-title">Platillos más reseñados</h3>
+          <div class="rank-list" id="chartPlatos"></div>
+        </div>
+        <div class="stat-card">
+          <h3 class="stat-title">Distribución de calificaciones</h3>
+          <div class="ratings-dist" id="chartRatings"></div>
+        </div>
+        <div class="stat-card stat-card--full">
+          <h3 class="stat-title">Reservaciones por número de personas</h3>
+          <div class="bar-chart" id="chartPersonas"></div>
+        </div>
+        <div class="stat-card">
+          <h3 class="stat-title">Motivos de cancelación por política</h3>
+          <div class="policy-stats" id="chartPolitica"></div>
+        </div>
+        <div class="stat-card">
+          <h3 class="stat-title">Clientes más activos</h3>
+          <div class="rank-list" id="chartTopClientes"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- MODAL DETALLE RESERVACIÓN -->
+<div class="admin-overlay" id="detailOverlay">
+  <div class="admin-modal">
+    <div class="admin-modal-header">
+      <h3 class="admin-modal-title">Detalle de reservación</h3>
+      <button class="admin-modal-close" id="detailClose">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+    </div>
+    <div class="admin-modal-body" id="detailBody"></div>
+    <div class="admin-modal-footer" id="detailFooter"></div>
+  </div>
+</div>
+
+<!-- MODAL CONFIRMACIÓN -->
+<div class="admin-overlay" id="confirmOverlay">
+  <div class="admin-modal admin-modal--sm">
+    <div class="admin-modal-header">
+      <h3 class="admin-modal-title" id="confirmTitle">Confirmar acción</h3>
+      <button class="admin-modal-close" id="confirmClose">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+    </div>
+    <div class="admin-modal-body">
+      <p class="confirm-msg" id="confirmMsg"></p>
+    </div>
+    <div class="admin-modal-footer">
+      <button class="admin-btn admin-btn--secondary" id="confirmNo">Cancelar</button>
+      <button class="admin-btn admin-btn--danger" id="confirmSi">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL NOTA ADMIN -->
+<div class="admin-overlay" id="notaOverlay">
+  <div class="admin-modal admin-modal--sm">
+    <div class="admin-modal-header">
+      <h3 class="admin-modal-title" id="notaTitle">Nota interna</h3>
+      <button class="admin-modal-close" id="notaClose">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+    </div>
+    <div class="admin-modal-body">
+      <p class="confirm-msg" style="margin-bottom:14px" id="notaSubtitle"></p>
+      <textarea id="notaTextarea" rows="4" style="
+        width:100%;background:var(--eerie-black-2);color:var(--white);
+        border:1px solid var(--white-alpha-10);padding:12px 14px;
+        font-family:var(--fontFamily-dm_sans);font-size:1.4rem;
+        outline:none;resize:vertical;
+      " placeholder="Escribe tu nota aquí…"></textarea>
+    </div>
+    <div class="admin-modal-footer">
+      <button class="admin-btn admin-btn--secondary" id="notaCancelar">Cancelar</button>
+      <button class="admin-btn admin-btn--primary" id="notaGuardar">
+        <ion-icon name="save-outline"></ion-icon>
+        Guardar nota
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="admin-toast" id="adminToast"></div>

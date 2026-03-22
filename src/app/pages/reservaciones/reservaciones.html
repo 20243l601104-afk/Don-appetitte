@@ -1,0 +1,452 @@
+<!-- ==================== PRELOADER ==================== -->
+<div class="preload" data-preaload>
+  <div class="circle"></div>
+  <p class="text">Don Appetite</p>
+</div>
+
+<!-- ==================== BARRA DE SESIÓN ==================== -->
+<div class="session-bar" id="sessionBar">
+  <div class="session-bar-inner container">
+    <div class="session-guest" id="sessionGuest">
+      <ion-icon name="person-circle-outline"></ion-icon>
+      <span>Inicia sesión para reservar tu mesa</span>
+      <button class="session-btn-login" id="btnAbrirLogin">Iniciar sesión</button>
+    </div>
+    <div class="session-user" id="sessionUser" style="display:none">
+      <div class="session-user-info">
+        <ion-icon name="person-circle-outline"></ion-icon>
+        <span>Bienvenido, <strong id="sessionNombre"></strong></span>
+        <span class="session-role-badge" id="sessionRoleBadge"></span>
+      </div>
+      <div class="session-user-actions">
+        <a routerLink="/admin" class="session-btn-admin" id="btnAdmin" style="display:none">
+          <ion-icon name="settings-outline"></ion-icon>
+          Administrar
+        </a>
+        <button class="session-btn-misres" id="btnMisReservaciones" style="display:none">
+          <ion-icon name="receipt-outline"></ion-icon>
+          Mis reservaciones
+        </button>
+        <button class="session-btn-logout" id="btnLogout">
+          <ion-icon name="log-out-outline"></ion-icon>
+          Cerrar sesión
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL LOGIN / REGISTRO ==================== -->
+<div class="auth-overlay" id="authOverlay">
+  <div class="auth-modal" id="authModal" role="dialog" aria-modal="true">
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabLogin" data-tab="login">Iniciar sesión</button>
+      <button class="auth-tab" id="tabRegister" data-tab="register">Crear cuenta</button>
+    </div>
+    <button class="auth-close" id="authClose" aria-label="Cerrar">
+      <ion-icon name="close-outline"></ion-icon>
+    </button>
+
+    <!-- PANEL LOGIN -->
+    <div class="auth-panel active" id="panelLogin">
+      <div class="auth-header">
+        <p class="auth-eyebrow">Don Appetite</p>
+        <h2 class="auth-title">Bienvenido de vuelta</h2>
+        <p class="auth-subtitle">Inicia sesión para gestionar tu reservación</p>
+      </div>
+      <form class="auth-form" id="loginForm" novalidate>
+        <div class="auth-field">
+          <label for="loginEmail">Correo electrónico</label>
+          <div class="auth-input-wrap">
+            <ion-icon name="mail-outline"></ion-icon>
+            <input type="email" id="loginEmail" placeholder="correo@ejemplo.com" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="auth-field">
+          <label for="loginPassword">Contraseña</label>
+          <div class="auth-input-wrap">
+            <ion-icon name="lock-closed-outline"></ion-icon>
+            <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" required>
+            <button type="button" class="toggle-pass" data-target="loginPassword">
+              <span class="pass-label-show">Ver</span>
+              <span class="pass-label-hide">Ocultar</span>
+            </button>
+          </div>
+        </div>
+        <div class="auth-error" id="loginError"></div>
+        <button type="submit" class="auth-submit" id="loginSubmit">
+          <span>Iniciar sesión</span>
+          <ion-icon name="arrow-forward-outline"></ion-icon>
+        </button>
+      </form>
+      <p class="auth-switch">
+        ¿No tienes cuenta?
+        <button type="button" class="auth-switch-btn" data-goto="register">Regístrate aquí</button>
+      </p>
+    </div>
+
+    <!-- PANEL REGISTRO -->
+    <div class="auth-panel" id="panelRegister">
+      <div class="auth-header">
+        <p class="auth-eyebrow">Don Appetite</p>
+        <h2 class="auth-title">Crea tu cuenta</h2>
+        <p class="auth-subtitle">Regístrate para hacer tu primera reservación</p>
+      </div>
+      <form class="auth-form" id="registerForm" novalidate>
+        <div class="auth-field">
+          <label for="regNombre">Nombre completo</label>
+          <div class="auth-input-wrap">
+            <ion-icon name="person-outline"></ion-icon>
+            <input type="text" id="regNombre" placeholder="Tu nombre" autocomplete="name" required>
+          </div>
+        </div>
+        <div class="auth-field">
+          <label for="regEmail">Correo electrónico</label>
+          <div class="auth-input-wrap">
+            <ion-icon name="mail-outline"></ion-icon>
+            <input type="email" id="regEmail" placeholder="correo@ejemplo.com" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="auth-field">
+          <label for="regPassword">Contraseña</label>
+          <div class="auth-input-wrap">
+            <ion-icon name="lock-closed-outline"></ion-icon>
+            <input type="password" id="regPassword" placeholder="Mínimo 6 caracteres" autocomplete="new-password" required>
+            <button type="button" class="toggle-pass" data-target="regPassword">
+              <span class="pass-label-show">Ver</span>
+              <span class="pass-label-hide">Ocultar</span>
+            </button>
+          </div>
+        </div>
+        <div class="auth-error" id="registerError"></div>
+        <button type="submit" class="auth-submit" id="registerSubmit">
+          <span>Crear cuenta</span>
+          <ion-icon name="arrow-forward-outline"></ion-icon>
+        </button>
+      </form>
+      <p class="auth-switch">
+        ¿Ya tienes cuenta?
+        <button type="button" class="auth-switch-btn" data-goto="login">Inicia sesión</button>
+      </p>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="res-hero" aria-label="Reservar mesa">
+    <div class="res-hero-bg">
+      <img src="images/hero-slider-2.jpg" alt="" class="img-cover">
+      <div class="res-hero-overlay"></div>
+    </div>
+    <div class="container">
+      <div class="res-hero-content">
+        <a routerLink="/inicio" class="res-back-link">← Volver al inicio</a>
+        <p class="res-eyebrow res-reveal">Córdoba, Veracruz</p>
+        <h1 class="res-title res-reveal">Reserva<br>tu mesa</h1>
+        <div class="res-divider res-reveal"><span></span><span></span></div>
+        <p class="res-subtitle res-reveal">
+          Asegura tu lugar y disfruta de una experiencia única.<br>
+          Mar–Dom · 9:00 a.m. – 11:30 p.m.
+        </p>
+      </div>
+      <div class="res-contact-strip res-reveal">
+        <div class="res-contact-item">
+          <ion-icon name="call-outline"></ion-icon>
+          <div>
+            <span class="res-contact-label">Reserva por teléfono</span>
+            <a href="tel:+522717025876" class="res-contact-value hover-underline">271 702 5876</a>
+          </div>
+        </div>
+        <div class="res-contact-sep"></div>
+        <div class="res-contact-item">
+          <ion-icon name="location-outline"></ion-icon>
+          <div>
+            <span class="res-contact-label">Ubicación</span>
+            <address class="res-contact-value">C. 22-A 903, San Jose, Córdoba</address>
+          </div>
+        </div>
+        <div class="res-contact-sep"></div>
+        <div class="res-contact-item">
+          <ion-icon name="time-outline"></ion-icon>
+          <div>
+            <span class="res-contact-label">Horario</span>
+            <span class="res-contact-value">Mar–Dom · 9:00–23:30</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FORMULARIO ==================== -->
+  <section class="res-form-section" id="formulario">
+    <div class="container">
+
+      <div class="res-form-header text-center">
+        <p class="section-subtitle label-2 form-reveal">Reserva online</p>
+        <h2 class="headline-1 form-reveal">Elige tu fecha y hora</h2>
+        <p class="res-form-intro form-reveal">
+          Rellena el formulario o llámanos al
+          <a href="tel:+522717025876" class="gold-link">271 702 5876</a>.
+          Te confirmamos en menos de 24 horas.
+        </p>
+      </div>
+
+      <div class="form-lock" id="formLock">
+        <div class="form-lock-inner">
+          <ion-icon name="lock-closed-outline"></ion-icon>
+          <p class="form-lock-title">Inicia sesión para continuar</p>
+          <p class="form-lock-sub">Necesitas una cuenta para poder realizar una reservación.</p>
+          <button class="form-lock-btn" id="formLockBtn">
+            <span>Iniciar sesión</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="form-lock form-lock--suspended" id="formLockSuspended" style="display:none">
+        <div class="form-lock-inner">
+          <ion-icon name="ban-outline" style="color:hsl(0,60%,55%)"></ion-icon>
+          <p class="form-lock-title" style="color:hsl(0,60%,65%)">Cuenta suspendida</p>
+          <p class="form-lock-sub">Tu cuenta ha sido suspendida temporalmente.<br>Contacta al restaurante para más información.</p>
+          <a href="tel:+522717025876" class="form-lock-btn form-lock-btn--danger">
+            <ion-icon name="call-outline"></ion-icon>
+            <span>Llamar al 271 702 5876</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="reservation-form form-reveal" id="reservationFormWrapper">
+
+        <form action="" class="form-left" id="reservationForm" novalidate>
+          <div class="input-wrapper">
+            <input type="text" name="name" id="name" placeholder="Tu nombre completo" autocomplete="name" class="input-field" required>
+            <input type="tel" name="phone" id="phone" placeholder="Teléfono de contacto" autocomplete="tel" class="input-field" required>
+          </div>
+          <div class="input-wrapper selects-row">
+            <div class="icon-wrapper">
+              <ion-icon name="person-outline" aria-hidden="true"></ion-icon>
+              <select name="person" id="person" class="input-field" required>
+                <option value="">Personas</option>
+                <option value="1">1 persona</option>
+                <option value="2">2 personas</option>
+                <option value="3">3 personas</option>
+                <option value="4">4 personas</option>
+                <option value="5">5 personas</option>
+                <option value="6">6 personas</option>
+                <option value="7">7 personas</option>
+                <option value="8+">8 o más</option>
+              </select>
+              <ion-icon name="chevron-down" aria-hidden="true"></ion-icon>
+            </div>
+            <div class="icon-wrapper">
+              <ion-icon name="calendar-clear-outline" aria-hidden="true"></ion-icon>
+              <input type="date" name="reservation-date" id="date" class="input-field" required>
+              <ion-icon name="chevron-down" aria-hidden="true"></ion-icon>
+            </div>
+            <div class="icon-wrapper">
+              <ion-icon name="time-outline" aria-hidden="true"></ion-icon>
+              <select name="time" id="time" class="input-field" required>
+                <option value="">Hora</option>
+                <option value="09:00">09:00</option>
+                <option value="10:00">10:00</option>
+                <option value="11:00">11:00</option>
+                <option value="12:00">12:00</option>
+                <option value="13:00">13:00</option>
+                <option value="14:00">14:00</option>
+                <option value="15:00">15:00</option>
+                <option value="16:00">16:00</option>
+                <option value="17:00">17:00</option>
+                <option value="18:00">18:00</option>
+                <option value="19:00">19:00</option>
+                <option value="20:00">20:00</option>
+                <option value="21:00">21:00</option>
+                <option value="22:00">22:00</option>
+                <option value="23:00">23:00</option>
+              </select>
+              <ion-icon name="chevron-down" aria-hidden="true"></ion-icon>
+            </div>
+          </div>
+          <textarea name="message" id="message" placeholder="¿Alguna ocasión especial o petición? (opcional)" autocomplete="off" class="input-field"></textarea>
+          <button type="submit" class="btn btn-secondary submit-btn">
+            <span class="text text-1">Reservar mesa</span>
+            <span class="text text-2" aria-hidden="true">Reservar mesa</span>
+          </button>
+          <div class="form-success" id="formSuccess" aria-live="polite">
+            <ion-icon name="checkmark-circle-outline"></ion-icon>
+            <p>¡Solicitud enviada! Te confirmamos pronto.</p>
+          </div>
+        </form>
+
+        <div class="form-right text-center" style="background-image: url('images/form-pattern.png')">
+          <div class="form-right-inner">
+            <h2 class="headline-1 text-center">Contáctanos</h2>
+            <p class="contact-label">Reservas</p>
+            <a href="tel:+522717025876" class="body-1 contact-number hover-underline">271 702 5876</a>
+            <div class="separator"></div>
+            <p class="contact-label">Ubicación</p>
+            <address class="body-4">C. 22-A 903, San Jose,<br>94560 Córdoba, Ver.</address>
+            <div class="separator"></div>
+            <p class="contact-label">Horario</p>
+            <p class="body-4">Mar–Dom: 9:00 a.m. – 11:30 p.m.</p>
+            <p class="body-4 closed-note">Lunes: cerrado</p>
+            <div class="separator"></div>
+            <p class="contact-label">Menú</p>
+            <a routerLink="/menu" class="menu-link hover-underline">Ver menú completo</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="res-footer text-center" style="background-image: url('images/footer-bg.jpg')">
+  <div class="container">
+    <p class="footer-logo-text">Don Appetite</p>
+    <div class="footer-div"><span></span></div>
+    <address class="footer-addr">C. 22-A 903, San Jose, 94560 Córdoba, Ver.</address>
+    <p class="footer-hours">Mar–Dom · 9:00 a.m. – 11:30 p.m. · Lunes cerrado</p>
+    <div class="footer-links">
+      <a routerLink="/inicio" class="footer-link hover-underline">Inicio</a>
+      <span class="footer-dot">·</span>
+      <a routerLink="/menu" class="footer-link hover-underline">Menú</a>
+      <span class="footer-dot">·</span>
+      <a routerLink="/inicio" fragment="about" class="footer-link hover-underline">Nosotros</a>
+    </div>
+    <p class="copyright">&copy; 2024 Don Appetite. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<!-- ==================== DIÁLOGO CERRAR SESIÓN ==================== -->
+<div class="logout-overlay" id="logoutOverlay">
+  <div class="logout-dialog">
+    <div class="logout-icon"><ion-icon name="log-out-outline"></ion-icon></div>
+    <h3 class="logout-title">¿Cerrar sesión?</h3>
+    <p class="logout-sub">Tu sesión actual se cerrará.</p>
+    <div class="logout-actions">
+      <button class="logout-btn logout-btn--yes" id="btnLogoutSi">Sí, cerrar</button>
+      <button class="logout-btn logout-btn--no" id="btnLogoutNo">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL MIS RESERVACIONES ==================== -->
+<div class="misres-overlay" id="misresOverlay">
+  <div class="misres-modal">
+    <div class="misres-header">
+      <div class="misres-header-left">
+        <ion-icon name="receipt-outline"></ion-icon>
+        <div>
+          <h2 class="misres-title">Mis Reservaciones</h2>
+          <p class="misres-subtitle" id="misresSubtitle"></p>
+        </div>
+      </div>
+      <button class="misres-close" id="misresClose">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+    </div>
+    <div class="misres-body" id="misresBody"></div>
+    <div class="misres-footer">
+      <button class="misres-nueva-btn" id="misresNuevaBtn">
+        <ion-icon name="add-outline"></ion-icon>
+        Nueva reservación
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL RECIBO / TICKET ==================== -->
+<div class="ticket-overlay" id="ticketOverlay">
+  <div class="ticket-modal">
+    <button class="ticket-close" id="ticketClose">
+      <ion-icon name="close-outline"></ion-icon>
+    </button>
+    <div class="ticket-header">
+      <p class="ticket-restaurant">Don Appetite</p>
+      <p class="ticket-tagline">Reservación confirmada</p>
+      <div class="ticket-badge" id="ticketBadge">
+        <ion-icon name="checkmark-circle-outline"></ion-icon>
+        <span id="ticketEstadoLabel">Pendiente</span>
+      </div>
+    </div>
+    <div class="ticket-perforation">
+      <div class="ticket-hole left"></div>
+      <div class="ticket-dots"></div>
+      <div class="ticket-hole right"></div>
+    </div>
+    <div class="ticket-body">
+      <div class="ticket-folio-row">
+        <span class="ticket-folio-label">Folio</span>
+        <span class="ticket-folio-val" id="ticketFolio">#DA-000000</span>
+      </div>
+      <ul class="ticket-details">
+        <li>
+          <span class="td-icon"><ion-icon name="person-outline"></ion-icon></span>
+          <div><span class="td-label">Nombre</span><span class="td-val" id="ticketNombre">—</span></div>
+        </li>
+        <li>
+          <span class="td-icon"><ion-icon name="call-outline"></ion-icon></span>
+          <div><span class="td-label">Teléfono</span><span class="td-val" id="ticketTel">—</span></div>
+        </li>
+        <li>
+          <span class="td-icon"><ion-icon name="calendar-outline"></ion-icon></span>
+          <div><span class="td-label">Fecha</span><span class="td-val" id="ticketFecha">—</span></div>
+        </li>
+        <li>
+          <span class="td-icon"><ion-icon name="time-outline"></ion-icon></span>
+          <div><span class="td-label">Hora</span><span class="td-val" id="ticketHora">—</span></div>
+        </li>
+        <li>
+          <span class="td-icon"><ion-icon name="people-outline"></ion-icon></span>
+          <div><span class="td-label">Personas</span><span class="td-val" id="ticketPersonas">—</span></div>
+        </li>
+        <li id="ticketMensajeLi" style="display:none">
+          <span class="td-icon"><ion-icon name="chatbubble-outline"></ion-icon></span>
+          <div><span class="td-label">Nota</span><span class="td-val" id="ticketMensaje">—</span></div>
+        </li>
+      </ul>
+      <div class="ticket-address">
+        <ion-icon name="location-outline"></ion-icon>
+        <span>C. 22-A 903, San Jose, Córdoba, Ver. · 271 702 5876</span>
+      </div>
+    </div>
+    <div class="ticket-perforation">
+      <div class="ticket-hole left"></div>
+      <div class="ticket-dots"></div>
+      <div class="ticket-hole right"></div>
+    </div>
+    <div class="ticket-footer">
+      <p class="ticket-footer-note">Presenta este folio al llegar · Gracias por elegir Don Appetite</p>
+      <p class="ticket-created" id="ticketCreado"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL CANCELAR RESERVACIÓN ==================== -->
+<div class="cancel-overlay" id="cancelOverlay">
+  <div class="cancel-dialog">
+    <div class="cancel-icon"><ion-icon name="warning-outline"></ion-icon></div>
+    <h3 class="cancel-title">Cancelar reservación</h3>
+    <p class="cancel-folio-label">Folio: <strong id="cancelFolioLabel"></strong></p>
+    <div class="cancel-policy" id="cancelPolicy"></div>
+    <p class="cancel-confirm-q">¿Deseas continuar con la cancelación?</p>
+    <div class="cancel-actions">
+      <button class="cancel-btn cancel-btn--yes" id="btnCancelarSi">
+        <ion-icon name="trash-outline"></ion-icon>
+        Sí, cancelar reservación
+      </button>
+      <button class="cancel-btn cancel-btn--no" id="btnCancelarNo">Mantener reservación</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TOAST ==================== -->
+<div class="res-toast" id="resToast" role="alert" aria-live="polite"></div>
+
+<!-- ==================== BOTÓN SUBIR ==================== -->
+<a href="#top" class="back-top-btn" aria-label="Volver arriba" data-back-top-btn>
+  <ion-icon name="chevron-up" aria-hidden="true"></ion-icon>
+</a>

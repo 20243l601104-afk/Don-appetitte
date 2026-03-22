@@ -1,0 +1,2524 @@
+/* ============================================================
+   DON APPETITE — reservacion.css
+   Misma identidad visual que style.css
+   ============================================================ */
+
+
+/* ---------- Variables (idénticas a style.css) ---------- */
+
+:root {
+  --gold-crayola:      hsl(38, 61%, 73%);
+  --quick-silver:      hsla(0, 0%, 65%, 1);
+  --davys-grey:        hsla(30, 3%, 34%, 1);
+  --smoky-black-1:     hsla(40, 12%, 5%, 1);
+  --smoky-black-2:     hsla(30, 8%, 5%, 1);
+  --smoky-black-3:     hsla(0, 3%, 7%, 1);
+  --eerie-black-1:     hsla(210, 4%, 9%, 1);
+  --eerie-black-2:     hsla(210, 4%, 11%, 1);
+  --eerie-black-3:     hsla(180, 2%, 8%, 1);
+  --eerie-black-4:     hsla(0, 0%, 13%, 1);
+  --white:             hsla(0, 0%, 100%, 1);
+  --white-alpha-20:    hsla(0, 0%, 100%, 0.2);
+  --white-alpha-10:    hsla(0, 0%, 100%, 0.1);
+  --black:             hsla(0, 0%, 0%, 1);
+  --black-alpha-80:    hsla(0, 0%, 0%, 0.8);
+  --black-alpha-15:    hsla(0, 0%, 0%, 0.15);
+
+  --loading-text-gradient: linear-gradient(
+    90deg,
+    transparent 0% 16.66%,
+    var(--smoky-black-3) 33.33% 50%,
+    transparent 66.66% 75%
+  );
+  --gradient-1: linear-gradient(to top, hsla(0, 0%, 0%, 0.9), hsla(0, 0%, 0%, 0.7), transparent);
+
+  --fontFamily-forum:   'Forum', cursive;
+  --fontFamily-dm_sans: 'DM Sans', sans-serif;
+
+  --fontSize-display-1:  calc(1.3rem + 6.7vw);
+  --fontSize-headline-1: calc(2rem + 2.5vw);
+  --fontSize-title-2:    2.2rem;
+  --fontSize-body-1:     2.4rem;
+  --fontSize-body-2:     1.6rem;
+  --fontSize-body-4:     1.6rem;
+  --fontSize-label-1:    1.4rem;
+  --fontSize-label-2:    1.2rem;
+
+  --weight-regular: 400;
+  --weight-bold:    700;
+
+  --lineHeight-1: 1em;
+  --lineHeight-2: 1.2em;
+  --lineHeight-3: 1.5em;
+  --lineHeight-4: 1.6em;
+  --lineHeight-5: 1.85em;
+  --lineHeight-6: 1.4em;
+
+  --letterSpacing-1: 0.15em;
+  --letterSpacing-2: 0.4em;
+  --letterSpacing-3: 0.2em;
+  --letterSpacing-4: 0.3em;
+  --letterSpacing-5: 3px;
+
+  --section-space: 70px;
+  --shadow-1:      0px 0px 25px 0px hsla(0, 0%, 0%, 0.25);
+  --radius-24:     24px;
+  --radius-circle: 50%;
+
+  --transition-1: 250ms ease;
+  --transition-2: 500ms ease;
+  --transition-3: 1000ms ease;
+}
+
+
+/* ---------- Reset ---------- */
+
+*,
+*::before,
+*::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+li { list-style: none; }
+
+a, img, data, span, input, button, select, ion-icon, textarea { display: block; }
+
+a { color: inherit; text-decoration: none; }
+
+img { height: auto; }
+
+input, button, select, textarea { background: none; border: none; font: inherit; }
+
+input, select, textarea { width: 100%; outline: none; }
+
+button { cursor: pointer; }
+
+address { font-style: normal; }
+
+html { font-size: 10px; scroll-behavior: smooth; }
+
+body {
+  background-color: var(--eerie-black-1);
+  color: var(--white);
+  font-family: var(--fontFamily-dm_sans);
+  font-size: var(--fontSize-body-4);
+  font-weight: var(--weight-regular);
+  line-height: var(--lineHeight-5);
+  overflow: hidden;
+  height: 300vh;
+}
+
+body.loaded { overflow: auto; }
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background-color: transparent; }
+::-webkit-scrollbar-thumb { background-color: var(--gold-crayola); }
+
+
+/* ---------- Tipografía ---------- */
+
+.display-1,
+.headline-1,
+.title-2 {
+  color: var(--white);
+  font-family: var(--fontFamily-forum);
+  font-weight: var(--weight-regular);
+  line-height: var(--lineHeight-2);
+}
+
+.display-1  { font-size: var(--fontSize-display-1); line-height: var(--lineHeight-1); }
+.headline-1 { font-size: var(--fontSize-headline-1); }
+.body-1 { font-size: var(--fontSize-body-1); line-height: var(--lineHeight-6); }
+.body-4 { font-size: var(--fontSize-body-4); }
+.label-2 { font-size: var(--fontSize-label-2); }
+.text-center { text-align: center; }
+
+
+/* ---------- Reutilizables ---------- */
+
+.container { padding-inline: 16px; }
+
+.separator {
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--gold-crayola);
+  transform: rotate(45deg);
+}
+
+.contact-label { font-weight: var(--weight-bold); }
+
+.contact-number {
+  color: var(--gold-crayola);
+  max-width: max-content;
+  margin-inline: auto;
+}
+
+.contact-number::after { bottom: -5px; }
+
+.hover-underline {
+  position: relative;
+  max-width: max-content;
+}
+
+.hover-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 5px;
+  border-block: 1px solid var(--gold-crayola);
+  transform: scaleX(0.2);
+  opacity: 0;
+  transition: var(--transition-2);
+}
+
+.hover-underline:is(:hover, :focus-visible)::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.img-cover { width: 100%; height: 100%; object-fit: cover; }
+
+/* Mismo subtítulo de sección con SVG separator del index */
+.section-subtitle {
+  position: relative;
+  color: var(--gold-crayola);
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--letterSpacing-2);
+  margin-block-end: 12px;
+}
+
+.section-subtitle::after {
+  content: url('/images/separator.svg');
+  display: block;
+  width: 100px;
+  margin-inline: auto;
+  margin-block-start: 5px;
+}
+
+.bg-black-10 { background-color: var(--smoky-black-2); }
+
+.has-before,
+.has-after { position: relative; z-index: 1; }
+
+.has-before::before,
+.has-after::after { content: ""; position: absolute; }
+
+.move-anim { animation: move 5s linear infinite; }
+
+@keyframes move {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(30px); }
+}
+
+
+/* ---------- Botones (idénticos a style.css) ---------- */
+
+.btn {
+  position: relative;
+  color: var(--gold-crayola);
+  font-size: var(--fontSize-label-2);
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--letterSpacing-5);
+  max-width: max-content;
+  border: 2px solid var(--gold-crayola);
+  padding: 12px 45px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200%;
+  height: 200%;
+  border-radius: var(--radius-circle);
+  background-color: var(--gold-crayola);
+  transition: var(--transition-2);
+  z-index: -1;
+}
+
+.btn .text { transition: var(--transition-1); }
+
+.btn .text-2 {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: max-content;
+  color: var(--smoky-black-1);
+}
+
+.btn:is(:hover, :focus-visible)::before { bottom: -50%; }
+.btn:is(:hover, :focus-visible) .text-1 { transform: translateY(-40px); }
+.btn:is(:hover, :focus-visible) .text-2 { top: 50%; transform: translate(-50%, -50%); }
+
+.btn-secondary { background-color: var(--gold-crayola); color: var(--black); }
+.btn-secondary::before { background-color: var(--smoky-black-1); }
+.btn-secondary .text-2 { color: var(--white); }
+
+
+/* ---------- Inputs (idénticos a style.css) ---------- */
+
+.input-field {
+  background-color: var(--eerie-black-2);
+  color: var(--white);
+  height: 56px;
+  padding: 10px 20px;
+  border: 1px solid var(--white-alpha-10);
+  margin-block-end: 20px;
+  outline: none;
+  transition: border-color var(--transition-2);
+}
+
+.input-field::placeholder { color: var(--quick-silver); }
+.input-field:focus { border-color: var(--gold-crayola); }
+
+.icon-wrapper {
+  position: relative;
+  margin-block-end: 20px;
+}
+
+.icon-wrapper .input-field {
+  margin-block-end: 0;
+  padding-inline-start: 40px;
+  appearance: none;
+  cursor: pointer;
+}
+
+.icon-wrapper ion-icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.4rem;
+  --ionicon-stroke-width: 50px;
+  pointer-events: none;
+}
+
+.icon-wrapper ion-icon:first-child { left: 15px; }
+.icon-wrapper ion-icon:last-child  { right: 10px; }
+
+.input-field[type="date"] { text-transform: uppercase; padding-inline-end: 10px; }
+.input-field[type="date"]::-webkit-calendar-picker-indicator { opacity: 0; }
+
+textarea.input-field {
+  resize: none;
+  height: 140px;
+  padding-block: 20px;
+  line-height: var(--lineHeight-1);
+}
+
+
+/* ---------- Preloader (idéntico a style.css) ---------- */
+
+.preload {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: var(--gold-crayola);
+  z-index: 10;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  transition: var(--transition-2);
+}
+
+.preload > * { transition: var(--transition-1); }
+.preload.loaded > * { opacity: 0; }
+
+.preload.loaded {
+  transition-delay: 250ms;
+  transform: translateY(100%);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.circle {
+  width: 112px;
+  height: 112px;
+  border-radius: var(--radius-circle);
+  border: 3px solid var(--white);
+  border-block-start-color: var(--smoky-black-3);
+  margin-block-end: 45px;
+  animation: rotate360 1s linear infinite;
+}
+
+@keyframes rotate360 {
+  0%   { transform: rotate(0); }
+  100% { transform: rotate(1turn); }
+}
+
+.preload .text {
+  background-image: var(--loading-text-gradient);
+  background-size: 500%;
+  font-size: calc(2rem + 3vw);
+  font-weight: var(--weight-bold);
+  line-height: 1em;
+  text-transform: uppercase;
+  letter-spacing: 16px;
+  padding-inline-start: 16px;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-stroke: 0.5px var(--eerie-black-3);
+  animation: loadingText linear 2s infinite;
+}
+
+@keyframes loadingText {
+  0%   { background-position: 100%; }
+  100% { background-position: 0%; }
+}
+
+
+/* ============================================================
+   BACK LINK — idéntico a .menu-hero .back-link en menu.css
+   ============================================================ */
+
+.res-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gold-crayola);
+  font-size: var(--fontSize-label-2);
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--letterSpacing-5);
+  margin-block-end: 36px;
+  opacity: 0;
+  transition: opacity var(--transition-1), color var(--transition-1);
+  animation: fadeLeft 600ms ease 200ms forwards;
+}
+
+.res-back-link:is(:hover, :focus-visible) {
+  opacity: 1 !important;
+  color: var(--white);
+}
+
+@keyframes fadeLeft {
+  from { opacity: 0; transform: translateX(-24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+
+/* ============================================================
+   HERO — misma escala y tratamiento que el hero del index
+   ============================================================ */
+
+.res-hero {
+  position: relative;
+  padding-block: 120px;
+  min-height: 100vh;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Mismo zoom animado del slider */
+.res-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  animation: smoothScale 10s linear forwards;
+}
+
+@keyframes smoothScale {
+  0%   { transform: scale(1); }
+  100% { transform: scale(1.15); }
+}
+
+/* Overlay con mismo degradado que --gradient-1 */
+.res-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-1);
+  z-index: 1;
+}
+
+.res-hero .container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100vh - 240px);
+}
+
+/* Contenido centrado como los slider-item del index */
+.res-hero-content {
+  text-align: center;
+  padding-block-end: 60px;
+}
+
+/* Eyebrow — igual que .section-subtitle */
+.res-eyebrow {
+  color: var(--gold-crayola);
+  font-size: var(--fontSize-label-2);
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--letterSpacing-2);
+  margin-block-end: 14px;
+}
+
+.res-eyebrow::after {
+  content: url('/images/separator.svg');
+  display: block;
+  width: 100px;
+  margin-inline: auto;
+  margin-block: 5px 20px;
+}
+
+/* Título — mismo que .display-1 del hero */
+.res-title {
+  font-family: var(--fontFamily-forum);
+  font-size: var(--fontSize-display-1);
+  font-weight: var(--weight-regular);
+  line-height: var(--lineHeight-1);
+  color: var(--white);
+  margin-block-end: 16px;
+}
+
+/* Divisor con diamante giratorio */
+.res-divider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-block: 20px;
+}
+
+/* Línea izquierda: transparent → gold */
+.res-divider span:first-child {
+  order: 0;
+  width: 60px;
+  height: 1px;
+  flex-shrink: 0;
+  background: linear-gradient(90deg, transparent, var(--gold-crayola));
+}
+
+/* Diamante central — en el medio con order:1 */
+.res-divider::before {
+  content: "";
+  order: 1;
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--gold-crayola);
+  transform: rotate(45deg);
+  animation: rotate360 8s linear infinite;
+}
+
+/* Línea derecha: gold → transparent */
+.res-divider span:last-child {
+  order: 2;
+  width: 60px;
+  height: 1px;
+  flex-shrink: 0;
+  background: linear-gradient(90deg, var(--gold-crayola), transparent);
+}
+
+/* Subtítulo — mismo tratamiento que .body-2 / .hero-text */
+.res-subtitle {
+  color: var(--quick-silver);
+  font-size: var(--fontSize-body-2);
+  line-height: var(--lineHeight-4);
+  max-width: 480px;
+  margin-inline: auto;
+}
+
+/* Animaciones de entrada — misma técnica que .slider-reveal */
+.res-reveal {
+  transform: translateY(30px);
+  opacity: 0;
+}
+
+.res-reveal.is-visible {
+  animation: sliderReveal 1s ease forwards;
+}
+
+@keyframes sliderReveal {
+  0%   { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ---------- Tira de contacto rápido ---------- */
+
+/* Mismo fondo bg-black-10 de la sección de servicios */
+.res-contact-strip {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--smoky-black-2);
+  border-top: 1px solid var(--white-alpha-10);
+  opacity: 0;
+}
+
+.res-contact-strip.is-visible {
+  animation: sliderReveal 0.8s ease 0.6s forwards;
+}
+
+.res-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 28px;
+}
+
+/* Icono dorado — igual que los feature-card del index */
+.res-contact-item ion-icon {
+  color: var(--gold-crayola);
+  font-size: 2.2rem;
+  flex-shrink: 0;
+  --ionicon-stroke-width: 40px;
+}
+
+.res-contact-label {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--quick-silver);
+  text-transform: uppercase;
+  letter-spacing: var(--letterSpacing-1);
+  margin-block-end: 3px;
+}
+
+/* Valor en Forum — como .contact-number */
+.res-contact-value {
+  display: block;
+  font-family: var(--fontFamily-forum);
+  font-size: var(--fontSize-body-4);
+  color: var(--white);
+  transition: color var(--transition-1);
+}
+
+a.res-contact-value:hover { color: var(--gold-crayola); }
+
+.res-contact-sep { display: none; }
+
+
+/* ============================================================
+   SECCIÓN FORMULARIO — igual que .reservation del index
+   ============================================================ */
+
+.res-form-section {
+  position: relative;
+  padding-block: var(--section-space);
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Shape decorativa derecha — igual que .menu .shape-3 */
+.res-form-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 343px;
+  height: 345px;
+  background-image: url('/images/shape-6.png');
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.4;
+  z-index: 0;
+  pointer-events: none;
+  animation: move 6s linear infinite;
+}
+
+.res-form-header { margin-block-end: 50px; }
+
+.res-form-intro {
+  color: var(--quick-silver);
+  font-size: var(--fontSize-label-1);
+  line-height: var(--lineHeight-3);
+  margin-block-start: 14px;
+  max-width: 500px;
+  margin-inline: auto;
+}
+
+.gold-link  { display: inline; color: var(--gold-crayola); }
+.gold-link:hover { opacity: 0.8; }
+
+/* Reveal al hacer scroll */
+.form-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.form-reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+
+/* Contenedor form — idéntico a .reservation-form de style.css */
+.reservation-form {
+  max-width: 1100px;
+  margin-inline: auto;
+  background-color: var(--smoky-black-1);
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.form-left,
+.form-right { padding: 40px 20px 30px; }
+
+.input-wrapper { display: grid; gap: 0; }
+
+/* Botón ancho completo — igual que en index */
+.form-left .btn,
+.submit-btn { max-width: 100%; width: 100%; }
+
+/* Mensaje de éxito */
+.form-success {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  color: var(--gold-crayola);
+  margin-block-start: 16px;
+  font-size: var(--fontSize-label-1);
+}
+
+.form-success ion-icon { font-size: 2.2rem; flex-shrink: 0; }
+.form-success.show { display: flex; }
+
+/* Panel derecho — mismo tratamiento que .form-right de style.css */
+.form-right {
+  background-color: var(--eerie-black-3);
+  background-repeat: repeat;
+  background-position: top left;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Bordes laterales — mismo que .footer-brand::before/after */
+.form-right::before,
+.form-right::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 15px;
+  height: 100%;
+  background-image: url('/images/footer-form-pattern.svg');
+  background-repeat: repeat-y;
+  background-size: contain;
+  opacity: 0.3;
+}
+
+.form-right::before { left: 0; }
+.form-right::after  { right: 0; }
+
+.form-right-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 30px;
+  width: 100%;
+}
+
+/* Mismos estilos que en el form-right del index */
+.form-right .headline-1 { margin-block-end: 40px; }
+
+.form-right .contact-label { margin-block-end: 5px; }
+
+.form-right .separator { margin: 20px auto; }
+
+.form-right .body-4 {
+  color: var(--quick-silver);
+  line-height: var(--lineHeight-3);
+}
+
+.closed-note {
+  color: var(--davys-grey) !important;
+  font-size: 1.3rem;
+  margin-block-start: 4px;
+}
+
+/* Link al menú — mismo estilo que .btn-text del index */
+.menu-link {
+  color: var(--gold-crayola);
+  font-size: var(--fontSize-label-2);
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--letterSpacing-3);
+  padding-block-end: 4px;
+  margin-inline: auto;
+  transition: var(--transition-1);
+}
+
+.menu-link:is(:hover, :focus-visible) { color: var(--white); }
+
+
+/* ============================================================
+   FOOTER — mismo tratamiento que .footer de style.css
+   ============================================================ */
+
+.res-footer {
+  padding-block: 70px 40px;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.res-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: hsla(0, 0%, 0%, 0.7);
+}
+
+.res-footer .container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+/* Nombre en Forum — igual que .navbar-title */
+.footer-logo-text {
+  font-family: var(--fontFamily-forum);
+  font-size: var(--fontSize-headline-1);
+  color: var(--gold-crayola);
+  letter-spacing: 0.06em;
+  line-height: var(--lineHeight-2);
+}
+
+/* Divisor con diamante giratorio — igual que .footer-brand .separator */
+.footer-div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-div span {
+  width: 50px;
+  height: 1px;
+  background: var(--gold-crayola);
+  opacity: 0.4;
+}
+
+.footer-div::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--gold-crayola);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+  animation: rotate360 12s linear infinite;
+}
+
+/* Dirección y horario */
+.footer-addr,
+.footer-hours {
+  color: var(--quick-silver);
+  font-size: var(--fontSize-label-1);
+  line-height: var(--lineHeight-3);
+}
+
+/* Links — idénticos a .footer-link de style.css */
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-link {
+  color: var(--quick-silver);
+  font-size: var(--fontSize-label-2);
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--letterSpacing-4);
+  max-width: max-content;
+  transition: var(--transition-1);
+}
+
+.footer-link:is(:hover, :focus-visible) { color: var(--gold-crayola); }
+
+.footer-dot { color: var(--gold-crayola); font-size: 0.9rem; line-height: 1; }
+
+/* Copyright — igual que style.css */
+.copyright {
+  color: var(--quick-silver);
+  font-size: var(--fontSize-label-2);
+  line-height: var(--lineHeight-3);
+}
+
+
+/* ---------- Botón volver arriba (idéntico a style.css) ---------- */
+
+.back-top-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: var(--gold-crayola);
+  color: var(--smoky-black-1);
+  font-size: 22px;
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-circle);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-1);
+  transition: var(--transition-1);
+  opacity: 0;
+  visibility: hidden;
+  z-index: 4;
+}
+
+.back-top-btn:is(:hover, :focus-visible) {
+  background-color: var(--white);
+  color: var(--gold-crayola);
+}
+
+.back-top-btn.active { opacity: 1; visibility: visible; }
+
+
+/* ---------- Shake para errores de validación ---------- */
+
+@keyframes shakeForm {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-8px); }
+  40%       { transform: translateX(8px); }
+  60%       { transform: translateX(-5px); }
+  80%       { transform: translateX(5px); }
+}
+
+
+/* ============================================================
+   MEDIA QUERIES (mismos breakpoints que style.css)
+   ============================================================ */
+
+/* 575px+ */
+@media (min-width: 575px) {
+
+  :root { --fontSize-body-2: 2rem; }
+
+  .res-contact-strip  { flex-direction: row; }
+
+  .res-contact-sep {
+    display: block;
+    width: 1px;
+    align-self: stretch;
+    background-color: var(--white-alpha-10);
+  }
+
+  .res-contact-item { flex: 1; justify-content: center; }
+}
+
+
+/* 768px+ */
+@media (min-width: 768px) {
+
+  /* Form: izquierda 2/3 + derecha 1/3 — igual que style.css */
+  .reservation-form { grid-template-columns: 2fr 1fr; }
+
+  .input-wrapper { grid-template-columns: 1fr 1fr; gap: 20px; }
+
+  .input-wrapper.selects-row { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+}
+
+
+/* 992px+ */
+@media (min-width: 992px) {
+
+  :root { --section-space: 100px; }
+
+  .reservation-form { grid-template-columns: 1fr 0.5fr; }
+
+  .form-left,
+  .form-right { padding: 60px 40px; }
+
+  /* Shape izquierda — igual que .menu .shape del index */
+  .res-form-section::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 246px;
+    height: 412px;
+    background-image: url('/images/shape-1.png');
+    background-repeat: no-repeat;
+    background-size: contain;
+    opacity: 0.3;
+    z-index: 0;
+    pointer-events: none;
+    animation: move 7s linear infinite;
+  }
+}
+
+
+/* 1200px+ */
+@media (min-width: 1200px) {
+
+  .container { max-width: 1200px; width: 100%; margin-inline: auto; }
+
+  .form-left,
+  .form-right { padding: 75px 60px; }
+}
+
+
+/* ============================================================
+   BARRA DE SESIÓN
+   ============================================================ */
+
+.session-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: var(--smoky-black-1);
+  border-bottom: 1px solid var(--white-alpha-10);
+  box-shadow: 0 2px 20px hsla(0, 0%, 0%, 0.4);
+}
+
+.session-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 12px;
+  gap: 12px;
+  min-height: 52px;
+}
+
+/* Guest */
+.session-guest {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.session-guest ion-icon {
+  color: var(--quick-silver);
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.session-guest span {
+  color: var(--quick-silver);
+  font-size: 1.3rem;
+  flex: 1;
+}
+
+.session-btn-login {
+  background-color: var(--gold-crayola);
+  color: var(--smoky-black-1);
+  font-size: 1.2rem;
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--letterSpacing-5);
+  padding: 8px 20px;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--transition-1), color var(--transition-1);
+  flex-shrink: 0;
+}
+
+.session-btn-login:hover {
+  background-color: var(--white);
+}
+
+/* User logueado */
+.session-user {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.session-user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.session-user-info ion-icon {
+  color: var(--gold-crayola);
+  font-size: 2.2rem;
+  flex-shrink: 0;
+}
+
+.session-user-info span {
+  font-size: 1.35rem;
+  color: var(--white);
+}
+
+.session-role-badge {
+  font-size: 1rem;
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 3px 10px;
+  border: 1px solid currentColor;
+}
+
+.badge-admin   { color: var(--gold-crayola); }
+.badge-cliente { color: var(--quick-silver); }
+
+.session-user-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.session-btn-admin {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--gold-crayola);
+  color: var(--smoky-black-1);
+  font-size: 1.2rem;
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--letterSpacing-5);
+  padding: 8px 18px;
+  border: 1px solid var(--gold-crayola);
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color var(--transition-1), color var(--transition-1);
+}
+
+.session-btn-admin ion-icon { font-size: 1.5rem; }
+
+.session-btn-admin:hover {
+  background-color: transparent;
+  color: var(--gold-crayola);
+}
+
+.session-btn-logout {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: transparent;
+  color: var(--quick-silver);
+  font-size: 1.2rem;
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--letterSpacing-5);
+  padding: 8px 16px;
+  border: 1px solid var(--white-alpha-20);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--transition-1), border-color var(--transition-1);
+}
+
+.session-btn-logout ion-icon { font-size: 1.5rem; }
+
+.session-btn-logout:hover {
+  color: var(--white);
+  border-color: var(--white-alpha-20);
+}
+
+
+/* ============================================================
+   MODAL DE AUTENTICACIÓN
+   ============================================================ */
+
+.auth-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: var(--black-alpha-80);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-2);
+}
+
+.auth-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.auth-modal {
+  background-color: var(--smoky-black-1);
+  border: 1px solid var(--white-alpha-10);
+  width: 100%;
+  max-width: 440px;
+  position: relative;
+  overflow: hidden;
+  transform: translateY(20px);
+  transition: transform var(--transition-2);
+  box-shadow: 0 24px 60px hsla(0, 0%, 0%, 0.5);
+}
+
+.auth-overlay.active .auth-modal {
+  transform: translateY(0);
+}
+
+/* Tabs */
+.auth-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--white-alpha-10);
+}
+
+.auth-tab {
+  flex: 1;
+  padding: 14px;
+  font-size: 1.25rem;
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--letterSpacing-5);
+  color: var(--quick-silver);
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color var(--transition-1), border-color var(--transition-1);
+}
+
+.auth-tab.active {
+  color: var(--gold-crayola);
+  border-bottom-color: var(--gold-crayola);
+}
+
+.auth-tab:hover:not(.active) { color: var(--white); }
+
+/* Cerrar */
+.auth-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: none;
+  border: none;
+  color: var(--quick-silver);
+  font-size: 2.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: color var(--transition-1);
+  z-index: 2;
+}
+
+.auth-close:hover { color: var(--white); }
+
+/* Paneles */
+.auth-panel {
+  display: none;
+  flex-direction: column;
+  padding: 32px 28px 28px;
+  gap: 0;
+}
+
+.auth-panel.active { display: flex; }
+
+/* Header del panel */
+.auth-header { text-align: center; margin-block-end: 28px; }
+
+.auth-eyebrow {
+  color: var(--gold-crayola);
+  font-size: var(--fontSize-label-2);
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--letterSpacing-2);
+  margin-block-end: 8px;
+}
+
+.auth-title {
+  font-family: var(--fontFamily-forum);
+  font-size: calc(1.8rem + 1vw);
+  font-weight: var(--weight-regular);
+  color: var(--white);
+  line-height: var(--lineHeight-2);
+  margin-block-end: 6px;
+}
+
+.auth-subtitle {
+  color: var(--quick-silver);
+  font-size: 1.3rem;
+  line-height: var(--lineHeight-3);
+}
+
+/* Campos */
+.auth-form { display: flex; flex-direction: column; gap: 0; }
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-block-end: 16px;
+}
+
+.auth-field label {
+  font-size: 1.2rem;
+  font-weight: var(--weight-bold);
+  color: var(--quick-silver);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.auth-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.auth-input-wrap ion-icon:first-child {
+  position: absolute;
+  left: 14px;
+  color: var(--quick-silver);
+  font-size: 1.5rem;
+  pointer-events: none;
+  --ionicon-stroke-width: 45px;
+  display: block;
+}
+
+.auth-input-wrap input {
+  width: 100%;
+  background-color: var(--eerie-black-2);
+  color: var(--white);
+  height: 50px;
+  padding: 10px 72px 10px 42px;
+  border: 1px solid var(--white-alpha-10);
+  font-family: var(--fontFamily-dm_sans);
+  font-size: var(--fontSize-body-4);
+  outline: none;
+  transition: border-color var(--transition-2), box-shadow var(--transition-2);
+}
+
+.auth-input-wrap input::placeholder { color: var(--davys-grey); }
+
+.auth-input-wrap input:focus {
+  border-color: var(--gold-crayola);
+  box-shadow: 0 0 0 3px hsla(38, 61%, 73%, 0.08);
+}
+
+.auth-input-error { border-color: hsl(0, 60%, 55%) !important; }
+
+/* Botón ojo */
+.toggle-pass {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: none;
+  border: none;
+  border-left: 1px solid var(--white-alpha-10);
+  color: var(--quick-silver);
+  cursor: pointer;
+  font-family: var(--fontFamily-dm_sans);
+  font-size: 1.15rem;
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding-inline: 14px;
+  transition: color var(--transition-1), background-color var(--transition-1);
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.toggle-pass:hover {
+  color: var(--gold-crayola);
+  background-color: hsla(0, 0%, 100%, 0.03);
+}
+
+/* Por defecto: muestra "Ver", oculta "Ocultar" */
+.toggle-pass .pass-label-hide { display: none; }
+.toggle-pass .pass-label-show { display: block; }
+
+/* Con .showing: oculta "Ver", muestra "Ocultar" */
+.toggle-pass.showing .pass-label-show { display: none; }
+.toggle-pass.showing .pass-label-hide { display: block; }
+.toggle-pass.showing { color: var(--gold-crayola); }
+
+/* Error */
+.auth-error {
+  color: hsl(0, 65%, 60%);
+  font-size: 1.25rem;
+  margin-block: -8px 12px;
+  min-height: 18px;
+}
+
+/* Botón submit del modal */
+.auth-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  background-color: var(--gold-crayola);
+  color: var(--smoky-black-1);
+  font-size: 1.25rem;
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--letterSpacing-5);
+  padding: 14px;
+  border: 2px solid var(--gold-crayola);
+  cursor: pointer;
+  margin-block-start: 4px;
+  transition: background-color var(--transition-1), color var(--transition-1);
+}
+
+.auth-submit ion-icon { font-size: 1.6rem; }
+
+.auth-submit:hover {
+  background-color: transparent;
+  color: var(--gold-crayola);
+}
+
+/* Switch */
+.auth-switch {
+  text-align: center;
+  color: var(--quick-silver);
+  font-size: 1.3rem;
+  margin-block-start: 18px;
+  display: block;
+}
+
+.auth-switch-btn {
+  background: none;
+  border: none;
+  color: var(--gold-crayola);
+  font-size: inherit;
+  font-family: inherit;
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+  text-decoration: underline;
+  transition: opacity var(--transition-1);
+}
+
+.auth-switch-btn:hover { opacity: 0.75; }
+
+/* Body con modal abierto */
+body.modal-open { overflow: hidden; }
+
+
+/* ============================================================
+   BLOQUEO DEL FORMULARIO
+   ============================================================ */
+
+.form-lock {
+  position: relative;
+  z-index: 5;
+  background-color: var(--smoky-black-1);
+  border: 1px solid var(--white-alpha-10);
+  max-width: 1100px;
+  margin-inline: auto;
+  margin-block-end: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+  text-align: center;
+}
+
+.form-lock.hidden { display: none; }
+
+.form-lock-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.form-lock-inner ion-icon {
+  font-size: 4rem;
+  color: var(--gold-crayola);
+  opacity: 0.7;
+  --ionicon-stroke-width: 30px;
+}
+
+.form-lock-title {
+  font-family: var(--fontFamily-forum);
+  font-size: calc(1.6rem + 1vw);
+  color: var(--white);
+  line-height: var(--lineHeight-2);
+}
+
+.form-lock-sub {
+  color: var(--quick-silver);
+  font-size: 1.4rem;
+  max-width: 340px;
+  line-height: var(--lineHeight-3);
+}
+
+.form-lock-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-block-start: 6px;
+  background-color: var(--gold-crayola);
+  color: var(--smoky-black-1);
+  font-size: 1.2rem;
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--letterSpacing-5);
+  padding: 12px 28px;
+  border: 2px solid var(--gold-crayola);
+  cursor: pointer;
+  transition: background-color var(--transition-1), color var(--transition-1);
+}
+
+.form-lock-btn ion-icon { font-size: 1.5rem; }
+
+.form-lock-btn:hover {
+  background-color: transparent;
+  color: var(--gold-crayola);
+}
+
+/* Formulario bloqueado: filtro gris + no interactuable */
+.form-locked {
+  pointer-events: none;
+  user-select: none;
+  filter: blur(3px) grayscale(0.6);
+  opacity: 0.35;
+}
+
+
+/* ============================================================
+   VALIDACIONES DE CAMPOS — feedback visual
+   ============================================================ */
+
+/* Sacudida breve al rechazar un teclazo inválido */
+@keyframes fieldShake {
+  0%, 100% { transform: translateX(0); }
+  25%       { transform: translateX(-5px); }
+  75%       { transform: translateX(5px); }
+}
+
+.field-shake {
+  animation: fieldShake 0.3s ease !important;
+}
+
+/* Borde rojo de error */
+.field-error {
+  border-color: hsl(0, 60%, 55%) !important;
+  box-shadow: 0 0 0 3px hsla(0, 60%, 55%, 0.1) !important;
+}
+
+/* Indicador en tiempo real — válido */
+.input-field.field-ok {
+  border-color: hsl(140, 50%, 45%) !important;
+}
+
+
+/* ============================================================
+   TOAST DE NOTIFICACIÓN
+   ============================================================ */
+
+.res-toast {
+  position: fixed;
+  bottom: 84px;
+  right: 20px;
+  z-index: 100;
+  max-width: 320px;
+  padding: 13px 18px;
+  font-size: 1.35rem;
+  font-family: var(--fontFamily-dm_sans);
+  font-weight: var(--weight-bold);
+  line-height: 1.4;
+  border-left: 3px solid var(--gold-crayola);
+  background-color: var(--smoky-black-1);
+  color: var(--white);
+  box-shadow: 0 8px 30px hsla(0, 0%, 0%, 0.45);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+
+.res-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.res-toast--success { border-color: hsl(140, 50%, 45%); }
+.res-toast--warning { border-color: hsl(38, 80%, 55%); }
+.res-toast--error   { border-color: hsl(0, 60%, 55%); }
+
+
+/* ============================================================
+   DIÁLOGO CONFIRMAR CERRAR SESIÓN
+   ============================================================ */
+
+.logout-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: var(--black-alpha-80);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-2);
+}
+
+.logout-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.logout-dialog {
+  background-color: var(--smoky-black-1);
+  border: 1px solid var(--white-alpha-10);
+  width: 100%;
+  max-width: 340px;
+  padding: 36px 28px 28px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 24px 60px hsla(0, 0%, 0%, 0.5);
+  transform: translateY(16px);
+  transition: transform var(--transition-2);
+}
+
+.logout-overlay.active .logout-dialog {
+  transform: translateY(0);
+}
+
+.logout-icon {
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--white-alpha-10);
+  border-radius: var(--radius-circle);
+  display: grid;
+  place-items: center;
+  margin-block-end: 6px;
+  color: var(--gold-crayola);
+}
+
+.logout-icon ion-icon {
+  font-size: 2.4rem;
+  --ionicon-stroke-width: 36px;
+}
+
+.logout-title {
+  font-family: var(--fontFamily-forum);
+  font-size: 2.2rem;
+  font-weight: var(--weight-regular);
+  color: var(--white);
+  line-height: var(--lineHeight-2);
+}
+
+.logout-sub {
+  color: var(--quick-silver);
+  font-size: 1.35rem;
+  line-height: var(--lineHeight-3);
+  margin-block-end: 10px;
+}
+
+.logout-actions {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  margin-block-start: 4px;
+}
+
+.logout-btn {
+  flex: 1;
+  padding: 11px;
+  font-family: var(--fontFamily-dm_sans);
+  font-size: 1.25rem;
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--letterSpacing-5);
+  cursor: pointer;
+  transition: background-color var(--transition-1), color var(--transition-1), border-color var(--transition-1);
+}
+
+.logout-btn--yes {
+  background-color: var(--gold-crayola);
+  color: var(--smoky-black-1);
+  border: 2px solid var(--gold-crayola);
+}
+
+.logout-btn--yes:hover {
+  background-color: transparent;
+  color: var(--gold-crayola);
+}
+
+.logout-btn--no {
+  background-color: transparent;
+  color: var(--quick-silver);
+  border: 2px solid var(--white-alpha-20);
+}
+
+.logout-btn--no:hover {
+  border-color: var(--white);
+  color: var(--white);
+}
+
+
+/* ============================================================
+   BOTÓN "MIS RESERVACIONES" en session bar
+   ============================================================ */
+
+.session-btn-misres {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 1px solid var(--gold-crayola);
+  color: var(--gold-crayola);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--letterSpacing-5);
+  padding: 8px 16px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--transition-1), color var(--transition-1);
+}
+
+.session-btn-misres ion-icon { font-size: 1.5rem; }
+
+.session-btn-misres:hover {
+  background-color: var(--gold-crayola);
+  color: var(--smoky-black-1);
+}
+
+/* Mensaje de éxito mejorado con folio */
+.form-success.show { display: flex; align-items: flex-start; gap: 12px; }
+.form-success ion-icon { font-size: 2.4rem; flex-shrink: 0; margin-top: 2px; }
+
+.success-folio {
+  margin-top: 6px;
+  font-size: 1.3rem;
+  color: var(--gold-crayola);
+  letter-spacing: 0.03em;
+}
+
+.success-folio strong { font-family: monospace; }
+
+.success-ver-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  background: none;
+  border: 1px solid var(--gold-crayola);
+  color: var(--gold-crayola);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: background-color 250ms ease, color 250ms ease;
+}
+
+.success-ver-btn:hover {
+  background-color: var(--gold-crayola);
+  color: var(--smoky-black-1);
+}
+
+
+/* ============================================================
+   MODAL "MIS RESERVACIONES"
+   ============================================================ */
+
+.misres-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: hsla(0,0%,0%,0.80);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms ease;
+}
+
+.misres-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.misres-modal {
+  background-color: var(--smoky-black-1);
+  border: 1px solid var(--white-alpha-10);
+  width: 100%;
+  max-width: 640px;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 32px 80px hsla(0,0%,0%,0.65);
+  transform: translateY(20px) scale(0.98);
+  transition: transform 400ms ease;
+}
+
+.misres-overlay.active .misres-modal {
+  transform: translateY(0) scale(1);
+}
+
+/* Header */
+.misres-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+  background-color: var(--eerie-black-3);
+  border-bottom: 2px solid var(--gold-crayola);
+  flex-shrink: 0;
+}
+
+.misres-header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.misres-header-left > ion-icon {
+  color: var(--gold-crayola);
+  font-size: 2.4rem;
+  flex-shrink: 0;
+  --ionicon-stroke-width: 36px;
+}
+
+.misres-title {
+  font-family: 'Forum', cursive;
+  font-size: calc(1.6rem + 0.4vw);
+  color: var(--white);
+  line-height: 1.2;
+}
+
+.misres-subtitle {
+  font-size: 1.25rem;
+  color: var(--quick-silver);
+  margin-top: 2px;
+}
+
+.misres-close {
+  background: none;
+  border: 1px solid var(--white-alpha-20);
+  color: var(--quick-silver);
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 2rem;
+  flex-shrink: 0;
+  transition: color 250ms ease, background-color 250ms ease;
+}
+
+.misres-close:hover {
+  color: var(--white);
+  background-color: var(--eerie-black-4);
+}
+
+/* Body */
+.misres-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0;
+}
+
+.misres-body::-webkit-scrollbar { width: 4px; }
+.misres-body::-webkit-scrollbar-thumb { background-color: var(--white-alpha-10); }
+
+/* Estado vacío */
+.misres-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  gap: 12px;
+  color: var(--quick-silver);
+  text-align: center;
+}
+
+.misres-empty ion-icon {
+  font-size: 4rem;
+  color: var(--white-alpha-20);
+}
+
+.misres-empty p { font-size: 1.5rem; }
+.misres-empty-sub { font-size: 1.3rem; color: var(--davys-grey); }
+
+/* Lista */
+.misres-list { list-style: none; padding: 0; margin: 0; }
+
+.misres-item {
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--white-alpha-10);
+  border-left: 3px solid transparent;
+  transition: background-color var(--transition-1), border-color var(--transition-1);
+}
+
+.misres-item:hover {
+  background-color: var(--eerie-black-2);
+  border-left-color: var(--gold-crayola);
+}
+
+.misres-item.item-cancelada { opacity: 0.5; }
+
+.misres-item.item-cancelada:hover { border-left-color: hsl(0,60%,55%); }
+
+.misres-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.misres-item-folio {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.misres-folio-num {
+  font-family: monospace;
+  font-size: 1.4rem;
+  color: var(--gold-crayola);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+/* Badges de estado */
+.misres-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+}
+
+.badge-pendiente {
+  background-color: hsla(38, 61%, 73%, 0.15);
+  color: var(--gold-crayola);
+}
+
+.badge-cancelada {
+  background-color: hsla(0, 60%, 55%, 0.15);
+  color: hsl(0, 60%, 65%);
+}
+
+.badge-pasada {
+  background-color: hsla(0,0%,50%,0.12);
+  color: var(--quick-silver);
+}
+
+/* Acciones por reservación */
+.misres-item-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.misres-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: 1px solid var(--white-alpha-20);
+  color: var(--quick-silver);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--letterSpacing-5);
+  padding: 6px 13px;
+  cursor: pointer;
+  transition: background-color var(--transition-1), border-color var(--transition-1), color var(--transition-1);
+}
+
+.misres-action-btn ion-icon { font-size: 1.4rem; }
+
+.btn-ver:hover {
+  background-color: hsla(38,61%,73%,0.10);
+  border-color: var(--gold-crayola);
+  color: var(--gold-crayola);
+}
+
+.btn-cancelar:hover {
+  background-color: hsla(0,60%,55%,0.08);
+  border-color: hsl(0, 60%, 55%);
+  color: hsl(0, 60%, 65%);
+}
+
+/* Datos de la reservación */
+.misres-item-data {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  list-style: none;
+  padding: 0;
+}
+
+.misres-item-data li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.35rem;
+  color: var(--white);
+}
+
+.misres-item-data ion-icon {
+  color: var(--gold-crayola);
+  font-size: 1.5rem;
+  --ionicon-stroke-width: 44px;
+}
+
+.misres-item-nota {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 1.25rem;
+  color: var(--quick-silver);
+  font-style: italic;
+}
+
+.misres-item-nota ion-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 1px; }
+
+/* Footer del modal */
+.misres-footer {
+  padding: 14px 22px;
+  border-top: 1px solid var(--white-alpha-10);
+  background-color: var(--eerie-black-3);
+  flex-shrink: 0;
+}
+
+.misres-nueva-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: none;
+  border: 1px solid var(--gold-crayola);
+  color: var(--gold-crayola);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 8px 18px;
+  cursor: pointer;
+  transition: background-color 250ms ease, color 250ms ease;
+}
+
+.misres-nueva-btn ion-icon { font-size: 1.6rem; }
+
+.misres-nueva-btn:hover {
+  background-color: var(--gold-crayola);
+  color: var(--smoky-black-1);
+}
+
+
+/* ============================================================
+   RECIBO / TICKET
+   ============================================================ */
+
+.ticket-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: hsla(0,0%,0%,0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 55;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms ease;
+}
+
+.ticket-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.ticket-modal {
+  position: relative;
+  background-color: var(--smoky-black-1);
+  border: 1px solid var(--white-alpha-10);
+  width: 100%;
+  max-width: 400px;
+  transform: translateY(24px) scale(0.97);
+  transition: transform 400ms ease;
+  overflow: hidden;
+}
+
+.ticket-overlay.active .ticket-modal {
+  transform: translateY(0) scale(1);
+}
+
+.ticket-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: hsla(0,0%,100%,0.08);
+  border: 1px solid var(--white-alpha-10);
+  color: var(--quick-silver);
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 1.8rem;
+  z-index: 2;
+  transition: color 250ms ease, background-color 250ms ease;
+}
+
+.ticket-close:hover { color: var(--white); background-color: var(--eerie-black-4); }
+
+/* Encabezado dorado del ticket */
+.ticket-header {
+  background: linear-gradient(160deg, hsla(38,61%,73%,0.14) 0%, hsla(38,61%,73%,0.04) 100%);
+  border-bottom: 2px solid var(--gold-crayola);
+  padding: 32px 28px 22px;
+  text-align: center;
+  position: relative;
+}
+
+/* Sutil brillo en la esquina superior */
+.ticket-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-crayola), transparent);
+  opacity: 0.5;
+}
+
+.ticket-restaurant {
+  font-family: 'Forum', cursive;
+  font-size: calc(1.8rem + 0.5vw);
+  color: var(--gold-crayola);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ticket-tagline {
+  font-size: 1.2rem;
+  color: var(--quick-silver);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-top: 4px;
+}
+
+.ticket-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 5px 14px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.ticket-badge.badge-pendiente {
+  background-color: hsla(38,61%,73%,0.15);
+  color: var(--gold-crayola);
+  border: 1px solid hsla(38,61%,73%,0.3);
+}
+
+.ticket-badge.badge-cancelada {
+  background-color: hsla(0,60%,55%,0.15);
+  color: hsl(0,60%,65%);
+  border: 1px solid hsla(0,60%,55%,0.3);
+}
+
+.ticket-badge ion-icon { font-size: 1.5rem; }
+
+/* Perforación entre secciones */
+.ticket-perforation {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  height: 20px;
+  background-color: var(--smoky-black-1);
+  position: relative;
+}
+
+.ticket-hole {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--eerie-black-1);
+  border: 1px solid var(--white-alpha-10);
+  flex-shrink: 0;
+}
+
+.ticket-dots {
+  flex: 1;
+  border-top: 2px dashed var(--white-alpha-10);
+  margin-inline: 8px;
+}
+
+/* Cuerpo del ticket */
+.ticket-body { padding: 20px 28px 16px; }
+
+.ticket-folio-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--white-alpha-10);
+  margin-bottom: 16px;
+}
+
+.ticket-folio-label {
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--quick-silver);
+}
+
+.ticket-folio-val {
+  font-family: monospace;
+  font-size: 1.5rem;
+  color: var(--gold-crayola);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+/* Detalles */
+.ticket-details {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ticket-details li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.td-icon {
+  width: 30px;
+  height: 30px;
+  background-color: hsla(38,61%,73%,0.08);
+  border: 1px solid hsla(38,61%,73%,0.15);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.td-icon ion-icon {
+  color: var(--gold-crayola);
+  font-size: 1.4rem;
+  --ionicon-stroke-width: 44px;
+}
+
+.td-label {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--quick-silver);
+  margin-bottom: 2px;
+}
+
+.td-val {
+  display: block;
+  font-size: 1.4rem;
+  color: var(--white);
+  line-height: 1.4;
+}
+
+/* Dirección al pie */
+.ticket-address {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--white-alpha-10);
+  font-size: 1.2rem;
+  color: var(--quick-silver);
+  line-height: 1.5;
+}
+
+.ticket-address ion-icon {
+  color: var(--gold-crayola);
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* Pie del ticket */
+.ticket-footer {
+  padding: 14px 28px 24px;
+  text-align: center;
+  background: hsla(0,0%,100%,0.02);
+}
+
+.ticket-footer-note {
+  font-size: 1.15rem;
+  color: var(--quick-silver);
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+
+.ticket-created {
+  font-size: 1.1rem;
+  color: var(--davys-grey);
+  margin-top: 6px;
+}
+
+/* ============================================================
+   MODAL CANCELACIÓN
+   ============================================================ */
+
+.cancel-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: hsla(0,0%,0%,0.82);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms ease;
+}
+
+.cancel-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.cancel-dialog {
+  background-color: var(--smoky-black-1);
+  border: 1px solid var(--white-alpha-10);
+  width: 100%;
+  max-width: 460px;
+  padding: 36px 30px 28px;
+  text-align: center;
+  box-shadow: 0 24px 60px hsla(0,0%,0%,0.6);
+  transform: translateY(16px) scale(0.97);
+  transition: transform 400ms ease;
+}
+
+.cancel-overlay.active .cancel-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.cancel-icon {
+  width: 58px;
+  height: 58px;
+  background-color: hsla(30,80%,55%,0.10);
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
+  border: 1px solid hsla(30,80%,55%,0.25);
+}
+
+.cancel-icon ion-icon {
+  color: hsl(38, 90%, 65%);
+  font-size: 2.8rem;
+  --ionicon-stroke-width: 36px;
+}
+
+.cancel-title {
+  font-family: 'Forum', cursive;
+  font-size: calc(1.6rem + 0.4vw);
+  color: var(--white);
+  margin-bottom: 6px;
+}
+
+.cancel-folio-label {
+  font-size: 1.3rem;
+  color: var(--quick-silver);
+  margin-bottom: 20px;
+}
+
+.cancel-folio-label strong {
+  font-family: monospace;
+  color: var(--gold-crayola);
+}
+
+/* Bloque de política */
+.cancel-policy { margin-bottom: 20px; }
+
+.cancel-policy-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  text-align: left;
+  border-left: 3px solid;
+}
+
+.cancel-policy-inner ion-icon {
+  font-size: 2.2rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.policy-libre {
+  background-color: hsla(120,40%,40%,0.10);
+  border-color: hsl(120,40%,50%);
+}
+
+.policy-libre ion-icon { color: hsl(120,40%,55%); }
+
+.policy-parcial {
+  background-color: hsla(38,61%,73%,0.10);
+  border-color: var(--gold-crayola);
+}
+
+.policy-parcial ion-icon { color: var(--gold-crayola); }
+
+.policy-urgente {
+  background-color: hsla(0,60%,55%,0.10);
+  border-color: hsl(0,60%,55%);
+}
+
+.policy-urgente ion-icon { color: hsl(0,60%,65%); }
+
+.policy-pasada {
+  background-color: hsla(0,0%,50%,0.08);
+  border-color: var(--quick-silver);
+}
+
+.policy-pasada ion-icon { color: var(--quick-silver); }
+
+.policy-titulo {
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--white);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.policy-mensaje {
+  font-size: 1.3rem;
+  color: var(--quick-silver);
+  line-height: 1.5;
+}
+
+.cancel-confirm-q {
+  font-size: 1.35rem;
+  color: var(--white);
+  margin-bottom: 20px;
+}
+
+.cancel-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (min-width: 480px) {
+  .cancel-actions { flex-direction: row; }
+}
+
+.cancel-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 20px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 250ms ease;
+  border: 2px solid;
+}
+
+.cancel-btn--yes {
+  background-color: hsl(0,60%,50%);
+  border-color: hsl(0,60%,50%);
+  color: var(--white);
+}
+
+.cancel-btn--yes:hover:not(:disabled) {
+  background-color: hsl(0,60%,40%);
+  border-color: hsl(0,60%,40%);
+}
+
+.cancel-btn--no {
+  background: none;
+  border-color: var(--white-alpha-20);
+  color: var(--quick-silver);
+}
+
+.cancel-btn--no:hover {
+  border-color: var(--gold-crayola);
+  color: var(--gold-crayola);
+}
+
+
+/* ============================================================
+   FORM-LOCK — variante cuenta suspendida
+   ============================================================ */
+
+.form-lock--suspended {
+  border-color: hsla(0, 60%, 55%, 0.3);
+  background-color: hsla(0, 60%, 55%, 0.04);
+}
+
+.form-lock-btn--danger {
+  background-color: transparent;
+  border-color: hsl(0, 60%, 55%);
+  color: hsl(0, 60%, 65%);
+}
+
+.form-lock-btn--danger:hover {
+  background-color: hsl(0, 60%, 50%);
+  color: var(--white);
+}
+
+
+/* ============================================================
+   ESTADO CONFIRMADA — badge y fila
+   ============================================================ */
+
+.badge-confirmada {
+  background-color: hsla(140, 50%, 45%, 0.18);
+  color: hsl(140, 50%, 60%);
+}
+
+.misres-item.item-confirmada {
+  border-left: 2px solid hsl(140, 50%, 45%);
+}
+
+.ticket-badge.badge-confirmada {
+  background-color: hsla(140, 50%, 45%, 0.18);
+  color: hsl(140, 50%, 60%);
+  border: 1px solid hsla(140, 50%, 45%, 0.35);
+}

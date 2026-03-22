@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Don Appetite</title>
+  <meta name="description" content="Restaurante Don Appetite. Disfruta de la mejor gastronomía en Córdoba, Ver.">
+  <link rel="shortcut icon" href="images/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Forum&display=swap" rel="stylesheet">
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+<body id="top">
+  <app-root>
+  <!-- ==================== PRELOADER ==================== -->
+  <div class="preload" data-preaload>
+    <div class="circle"></div>
+    <p class="text">Don Appetite</p>
+  </div>
+
+  <!-- ==================== BARRA SUPERIOR ==================== -->
+  <div class="topbar">
+    <div class="container">
+      <address class="topbar-item">
+        <div class="icon"><ion-icon name="location-outline" aria-hidden="true"></ion-icon></div>
+        <span class="span">C. 22-A 903, San Jose, 94560 Córdoba, Ver.</span>
+      </address>
+      <div class="separator"></div>
+      <div class="topbar-item item-2">
+        <div class="icon"><ion-icon name="time-outline" aria-hidden="true"></ion-icon></div>
+        <span class="span">Mar–Dom: 9:00 a.m. – 11:30 p.m. · Lunes cerrado</span>
+      </div>
+      <a href="tel:+522717025876" class="topbar-item link">
+        <div class="icon"><ion-icon name="call-outline" aria-hidden="true"></ion-icon></div>
+        <span class="span">271 702 5876</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ==================== ENCABEZADO Y NAVEGACIÓN ==================== -->
+  <header class="header" data-header>
+    <div class="container">
+      <a href="#" class="logo">
+        <img src="./images/logo.png" width="100" height="50" alt="Don Appetite - Inicio">
+      </a>
+
+      <nav class="navbar" data-navbar>
+        <button class="close-btn" aria-label="Cerrar menú" data-nav-toggler>
+          <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+        </button>
+        <a href="#" class="logo">
+          <img src="./images/logo.png" width="100" height="50" alt="Don Appetite - Inicio">
+        </a>
+        <ul class="navbar-list">
+          <li class="navbar-item">
+            <a href="#home" class="navbar-link hover-underline active"><div class="separator"></div><span class="span">Inicio</span></a>
+          </li>
+          <li class="navbar-item">
+            <a href="#menu" class="navbar-link hover-underline"><div class="separator"></div><span class="span">Menús</span></a>
+          </li>
+          <li class="navbar-item">
+            <a href="#about" class="navbar-link hover-underline"><div class="separator"></div><span class="span">Nosotros</span></a>
+          </li>
+        </ul>
+        <div class="text-center">
+          <p class="headline-1 navbar-title">Visítanos</p>
+          <address class="body-4">C. 22-A 903, San Jose,<br>94560 Córdoba, Ver.</address>
+          <p class="body-4 navbar-text">Mar–Dom: 9:00 a.m. – 11:30 p.m.</p>
+          <p class="contact-label">Reservas</p>
+          <a href="tel:+522717025876" class="body-1 contact-number hover-underline">271 702 5876</a>
+        </div>
+      </nav>
+
+      <a href="reservacion.html" class="btn btn-secondary">
+        <span class="text text-1">Reservar mesa</span>
+        <span class="text text-2" aria-hidden="true">Reservar mesa</span>
+      </a>
+      <button class="nav-open-btn" aria-label="Abrir menú" data-nav-toggler>
+        <span class="line line-1"></span>
+        <span class="line line-2"></span>
+        <span class="line line-3"></span>
+      </button>
+      <div class="overlay" data-nav-toggler data-overlay></div>
+    </div>
+  </header>
+
+  <main>
+    <article>
+
+      <!-- ==================== HERO ==================== -->
+      <section class="hero text-center" aria-label="Inicio" id="home">
+        <ul class="hero-slider" data-hero-slider>
+          <li class="slider-item active" data-hero-slider-item>
+            <div class="slider-bg">
+              <img src="./images/hero-slider-1.jpg" width="1880" height="950" alt="" class="img-cover">
+            </div>
+            <p class="label-2 section-subtitle slider-reveal">Tradicional e higiénico</p>
+            <h1 class="display-1 hero-title slider-reveal">Por el amor a la<br>comida deliciosa</h1>
+            <p class="body-2 hero-text slider-reveal">Ven con la familia y siente la alegría de una comida exquisita.</p>
+            <a href="#menu" class="btn btn-primary slider-reveal">
+              <span class="text text-1">Ver nuestro menú</span>
+              <span class="text text-2" aria-hidden="true">Ver nuestro menú</span>
+            </a>
+          </li>
+          <li class="slider-item" data-hero-slider-item>
+            <div class="slider-bg">
+              <img src="./images/hero-slider-2.jpg" width="1880" height="950" alt="" class="img-cover">
+            </div>
+            <p class="label-2 section-subtitle slider-reveal">Experiencia deliciosa</p>
+            <h1 class="display-1 hero-title slider-reveal">Sabores inspirados por<br>las estaciones</h1>
+            <p class="body-2 hero-text slider-reveal">Ven con la familia y siente la alegría de una comida exquisita.</p>
+            <a href="#menu" class="btn btn-primary slider-reveal">
+              <span class="text text-1">Ver nuestro menú</span>
+              <span class="text text-2" aria-hidden="true">Ver nuestro menú</span>
+            </a>
+          </li>
+          <li class="slider-item" data-hero-slider-item>
+            <div class="slider-bg">
+              <img src="./images/hero-slider-3.jpg" width="1880" height="950" alt="" class="img-cover">
+            </div>
+            <p class="label-2 section-subtitle slider-reveal">Increíble y delicioso</p>
+            <h1 class="display-1 hero-title slider-reveal">Donde cada sabor<br>cuenta una historia</h1>
+            <p class="body-2 hero-text slider-reveal">Ven con la familia y siente la alegría de una comida exquisita.</p>
+            <a href="#menu" class="btn btn-primary slider-reveal">
+              <span class="text text-1">Ver nuestro menú</span>
+              <span class="text text-2" aria-hidden="true">Ver nuestro menú</span>
+            </a>
+          </li>
+        </ul>
+        <button class="slider-btn prev" aria-label="Diapositiva anterior" data-prev-btn>
+          <ion-icon name="chevron-back"></ion-icon>
+        </button>
+        <button class="slider-btn next" aria-label="Diapositiva siguiente" data-next-btn>
+          <ion-icon name="chevron-forward"></ion-icon>
+        </button>
+        <a href="reservacion.html" class="hero-btn has-after">
+          <img src="./images/hero-icon.png" width="48" height="48" alt="Reservar">
+          <span class="label-2 text-center span">Reservar mesa</span>
+        </a>
+      </section>
+
+      <!-- ==================== SERVICIOS ==================== -->
+      <section class="section service bg-black-10 text-center" aria-label="Servicios">
+        <div class="container">
+          <p class="section-subtitle label-2">Sabores para reyes</p>
+          <h2 class="headline-1 section-title">Ofrecemos lo mejor</h2>
+          <p class="section-text">Cada plato está preparado con los mejores ingredientes y el cuidado que te mereces.</p>
+          <ul class="grid-list">
+            <li>
+              <div class="service-card">
+                <a href="#menu" class="has-before hover:shine">
+                  <figure class="card-banner img-holder" style="--width: 285; --height: 336;">
+                    <img src="./images/service-1.jpg" width="285" height="336" loading="lazy" alt="Desayuno" class="img-cover">
+                  </figure>
+                </a>
+                <div class="card-content">
+                  <h3 class="title-4 card-title"><a href="#menu">Desayuno</a></h3>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="service-card">
+                <a href="#menu" class="has-before hover:shine">
+                  <figure class="card-banner img-holder" style="--width: 285; --height: 336;">
+                    <img src="./images/service-2.jpg" width="285" height="336" loading="lazy" alt="Entrantes" class="img-cover">
+                  </figure>
+                </a>
+                <div class="card-content">
+                  <h3 class="title-4 card-title"><a href="#menu">Entrantes</a></h3>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="service-card">
+                <a href="#menu" class="has-before hover:shine">
+                  <figure class="card-banner img-holder" style="--width: 285; --height: 336;">
+                    <img src="./images/service-3.jpg" width="285" height="336" loading="lazy" alt="Bebidas" class="img-cover">
+                  </figure>
+                </a>
+                <div class="card-content">
+                  <h3 class="title-4 card-title"><a href="#menu">Bebidas</a></h3>
+                </div>
+              </div>
+            </li>
+          </ul>
+          <img src="./images/shape-1.png" width="246" height="412" loading="lazy" alt="" class="shape shape-1 move-anim">
+          <img src="./images/shape-2.png" width="343" height="345" loading="lazy" alt="" class="shape shape-2 move-anim">
+        </div>
+      </section>
+
+      <!-- ==================== NOSOTROS ==================== -->
+      <section class="section about text-center" aria-labelledby="about-label" id="about">
+        <div class="container">
+          <div class="about-content">
+            <p class="label-2 section-subtitle" id="about-label">Nuestra historia</p>
+            <h2 class="headline-1 section-title">Cada sabor cuenta una historia</h2>
+            <p class="section-text">Don Appetite nació del amor por la buena mesa. Combinamos ingredientes frescos con técnicas que han pasado de generación en generación.</p>
+          </div>
+          <figure class="about-banner">
+            <img src="./images/about-banner.jpg" width="570" height="570" loading="lazy" alt="Don Appetite" class="w-100" data-parallax-item data-parallax-speed="1">
+            <div class="abs-img abs-img-1 has-before" data-parallax-item data-parallax-speed="1.75">
+              <img src="./images/about-abs-image.jpg" width="285" height="285" loading="lazy" alt="" class="w-100">
+            </div>
+              <img src="./images/badge-2.png" width="133" height="134" loading="lazy" alt="">
+            </div>
+          </figure>
+          <img src="./images/shape-3.png" width="197" height="194" loading="lazy" alt="" class="shape">
+        </div>
+      </section>
+
+      <!-- ==================== PLATO ESPECIAL ==================== -->
+      <section class="special-dish text-center" aria-labelledby="dish-label">
+        <div class="special-dish-banner">
+          <img src="./images/special-dish-banner.jpg" width="940" height="900" loading="lazy" alt="Pizza Mexicana" class="img-cover">
+        </div>
+        <div class="special-dish-content bg-black-10">
+          <div class="container">
+            <img src="./images/badge-1.png" width="28" height="41" loading="lazy" alt="" class="abs-img">
+            <p class="section-subtitle label-2">Plato especial</p>
+            <h2 class="headline-1 section-title">Pizza Mexicana</h2>
+            <p class="section-text">Pizza artesanal con salsa italiana, queso gouda, chorizo, cebolla morada y jalapeño. Una combinación intensa de sabores que representa lo mejor de nuestra cocina.</p>
+            <div class="wrapper">
+              <del class="del body-3">$240.00</del>
+              <span class="span body-1">$210.00</span>
+            </div>
+          </div>
+        </div>
+        <img src="./images/shape-4.png" width="179" height="359" loading="lazy" alt="" class="shape shape-1">
+        <img src="./images/shape-9.png" width="351" height="462" loading="lazy" alt="" class="shape shape-2">
+      </section>
+
+      <!-- ==================== MENÚ ==================== -->
+      <section class="section menu" aria-label="Menú" id="menu">
+        <div class="container">
+          <p class="section-subtitle text-center label-2">Selección especial</p>
+          <h2 class="headline-1 section-title text-center">Menú delicioso</h2>
+          <ul class="grid-list">
+            <li>
+              <div class="menu-card hover:card">
+                <figure class="card-banner img-holder" style="--width: 100; --height: 100;">
+                  <img src="./images/menu-1.png" width="100" height="100" loading="lazy" alt="Hamburguesa Rib Eye" class="img-cover">
+                </figure>
+                <div>
+                  <div class="title-wrapper">
+                    <h3 class="title-3"><a href="#" class="card-title">Hamburguesa Rib Eye</a></h3>
+                    <span class="span title-2">$189.00</span>
+                  </div>
+                  <p class="card-text label-1">Hamburguesa con rib eye, queso provolone, cebolla caramelizada, lechuga y jitomate. Incluye refresco.</p>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="menu-card hover:card">
+                <figure class="card-banner img-holder" style="--width: 100; --height: 100;">
+                  <img src="./images/menu-2.png" width="100" height="100" loading="lazy" alt="Fettuccine Carbonara" class="img-cover">
+                </figure>
+                <div>
+                  <div class="title-wrapper">
+                    <h3 class="title-3"><a href="#" class="card-title">Fettuccine Carbonara</a></h3>
+                    <span class="span title-2">$175.00</span>
+                  </div>
+                  <p class="card-text label-1">Pasta con salsa carbonara y huevo poche.</p>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="menu-card hover:card">
+                <figure class="card-banner img-holder" style="--width: 100; --height: 100;">
+                  <img src="./images/menu-3.png" width="100" height="100" loading="lazy" alt="Pizza Mexicana" class="img-cover">
+                </figure>
+                <div>
+                  <div class="title-wrapper">
+                    <h3 class="title-3"><a href="#" class="card-title">Pizza Mexicana</a></h3>
+                    <span class="span title-2">$210.00</span>
+                  </div>
+                  <p class="card-text label-1">Pizza artesanal con salsa italiana, queso gouda, chorizo, cebolla morada y jalapeño.</p>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="menu-card hover:card">
+                <figure class="card-banner img-holder" style="--width: 100; --height: 100;">
+                  <img src="./images/menu-4.png" width="100" height="100" loading="lazy" alt="Pasta con Camarones" class="img-cover">
+                </figure>
+                <div>
+                  <div class="title-wrapper">
+                    <h3 class="title-3"><a href="#" class="card-title">Pasta de la Casa con Camarones</a></h3>
+                    <span class="span title-2">$169.00</span>
+                  </div>
+                  <p class="card-text label-1">Pasta con camarones, salsa bechamel, queso parmesano y aceite de oliva.</p>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="menu-card hover:card">
+                <figure class="card-banner img-holder" style="--width: 100; --height: 100;">
+                  <img src="./images/menu-5.png" width="100" height="100" loading="lazy" alt="Frappé Oreo" class="img-cover">
+                </figure>
+                <div>
+                  <div class="title-wrapper">
+                    <h3 class="title-3"><a href="#" class="card-title">Frappé de Oreo</a></h3>
+                    <span class="span title-2">$81.00</span>
+                  </div>
+                  <p class="card-text label-1">Frappé frío con sabor a galleta Oreo, cremoso y refrescante.</p>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="menu-card hover:card">
+                <figure class="card-banner img-holder" style="--width: 100; --height: 100;">
+                  <img src="./images/menu-6.png" width="100" height="100" loading="lazy" alt="Pastel Red Velvet" class="img-cover">
+                </figure>
+                <div>
+                  <div class="title-wrapper">
+                    <h3 class="title-3"><a href="#" class="card-title">Pastel Red Velvet</a></h3>
+                    <span class="span title-2">$95.00</span>
+                  </div>
+                  <p class="card-text label-1">Rebanada de bizcocho red velvet con suave crema de queso.</p>
+                </div>
+              </div>
+            </li>
+          </ul>
+          <a href="menu.html" class="btn btn-primary">
+            <span class="text text-1">Ver todo el menú</span>
+            <span class="text text-2" aria-hidden="true">Ver todo el menú</span>
+          </a>
+          <img src="./images/shape-5.png" width="921" height="1036" loading="lazy" alt="" class="shape shape-2 move-anim">
+          <img src="./images/shape-6.png" width="343" height="345" loading="lazy" alt="" class="shape shape-3 move-anim">
+        </div>
+      </section>
+
+      <!-- ==================== CARACTERÍSTICAS ==================== -->
+      <section class="section features text-center" aria-label="Características">
+        <div class="container">
+          <p class="section-subtitle label-2">Por qué elegirnos</p>
+          <h2 class="headline-1 section-title">Nuestras fortalezas</h2>
+          <ul class="grid-list">
+            <li class="feature-item">
+              <div class="feature-card">
+                <div class="card-icon">
+                  <img src="./images/features-icon-1.png" width="100" height="80" loading="lazy" alt="">
+                </div>
+                <h3 class="title-2 card-title">Comida higiénica</h3>
+                <p class="label-1 card-text">Ingredientes frescos y procesos que garantizan la máxima higiene.</p>
+              </div>
+            </li>
+            <li class="feature-item">
+              <div class="feature-card">
+                <div class="card-icon">
+                  <img src="./images/features-icon-2.png" width="100" height="80" loading="lazy" alt="">
+                </div>
+                <h3 class="title-2 card-title">Ambiente fresco</h3>
+                <p class="label-1 card-text">Un espacio acogedor para que disfrutes cada bocado.</p>
+              </div>
+            </li>
+            <li class="feature-item">
+              <div class="feature-card">
+                <div class="card-icon">
+                  <img src="./images/features-icon-3.png" width="100" height="80" loading="lazy" alt="">
+                </div>
+                <h3 class="title-2 card-title">Chefs expertos</h3>
+                <p class="label-1 card-text">Cocineros con experiencia que dan vida a cada plato.</p>
+              </div>
+            </li>
+            <li class="feature-item">
+              <div class="feature-card">
+                <div class="card-icon">
+                  <img src="./images/features-icon-4.png" width="100" height="80" loading="lazy" alt="">
+                </div>
+                <h3 class="title-2 card-title">Eventos y fiestas</h3>
+                <p class="label-1 card-text">Organizamos celebraciones a tu medida.</p>
+              </div>
+            </li>
+          </ul>
+          <img src="./images/shape-7.png" width="208" height="178" loading="lazy" alt="" class="shape shape-1">
+          <img src="./images/shape-8.png" width="120" height="115" loading="lazy" alt="" class="shape shape-2">
+        </div>
+      </section>
+
+      <!-- ==================== UBICACIÓN ==================== -->
+      <section class="section location bg-black-10" aria-label="Ubicación" id="ubicacion">
+        <div class="container">
+
+          <p class="section-subtitle label-2 text-center">Visítanos</p>
+          <h2 class="headline-1 section-title text-center">¿Cómo llegar?</h2>
+
+          <div class="location-grid">
+
+            <!-- Info izquierda -->
+            <div class="location-info">
+              <ul class="location-list">
+                <li class="location-item">
+                  <div class="location-icon">
+                    <ion-icon name="location-outline" aria-hidden="true"></ion-icon>
+                  </div>
+                  <div>
+                    <p class="location-label">Dirección</p>
+                    <address class="location-value">C. 22-A 903, San Jose,<br>94560 Córdoba, Ver.</address>
+                  </div>
+                </li>
+                <li class="location-item">
+                  <div class="location-icon">
+                    <ion-icon name="time-outline" aria-hidden="true"></ion-icon>
+                  </div>
+                  <div>
+                    <p class="location-label">Horario</p>
+                    <p class="location-value">Mar–Dom · 9:00 a.m. – 11:30 p.m.</p>
+                    <p class="location-closed">Lunes: cerrado</p>
+                  </div>
+                </li>
+                <li class="location-item">
+                  <div class="location-icon">
+                    <ion-icon name="call-outline" aria-hidden="true"></ion-icon>
+                  </div>
+                  <div>
+                    <p class="location-label">Teléfono</p>
+                    <a href="tel:+522717025876" class="location-value location-tel hover-underline">271 702 5876</a>
+                  </div>
+                </li>
+              </ul>
+
+              <a
+                href="https://www.google.com/maps/place/Don+Appetite/@18.8987829,-96.9466572,219m/data=!3m1!1e3!4m6!3m5!1s0x85c4e5727101eb83:0xa71058ac2887a2e!8m2!3d18.8986703!4d-96.9465183!16s%2Fg%2F11t1g7r5jm"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary location-btn"
+              >
+                <span class="text text-1">Ver en Google Maps</span>
+                <span class="text text-2" aria-hidden="true">Ver en Google Maps</span>
+              </a>
+            </div>
+
+            <!-- Mapa derecha — Google Maps JavaScript API -->
+            <div class="location-map-wrap">
+              <div id="locationMap"></div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <!-- ==================== PIE DE PÁGINA ==================== -->
+  <footer class="footer section has-bg-image text-center" style="background-image: url('./images/footer-bg.jpg')">
+    <div class="container">
+      <div class="footer-top grid-list">
+        <div class="footer-brand has-before has-after">
+          <ul class="footer-list">
+            <li><a href="#home" class="label-2 footer-link hover-underline">Inicio</a></li>
+            <li><a href="#menu" class="label-2 footer-link hover-underline">Menu</a></li>
+            <li><a href="#about" class="label-2 footer-link hover-underline">Nosotros</a></li>
+            <li><a href="reservacion.html" class="label-2 footer-link hover-underline">Reservar</a></li>
+            <li><a href="https://www.facebook.com/people/Don-Appetite-Restaurante-y-Cafe/100083533864254/" target="_blank" rel="noopener noreferrer" class="label-2 footer-link hover-underline">Facebook</a></li>
+            <li><a href="https://www.instagram.com/donappetiterestauranteycafe/" target="_blank" rel="noopener noreferrer" class="label-2 footer-link hover-underline">Instagram</a></li>
+          </ul>
+        </div>
+        <div class="footer-bottom"></div>
+      </div>
+    </div>
+    <p class="copyright">&copy; 2024 Don Appetite. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- ==================== BOTÓN SUBIR ==================== -->
+  <a href="#top" class="back-top-btn" aria-label="Volver arriba" data-back-top-btn>
+    <ion-icon name="chevron-up" aria-hidden="true"></ion-icon>
+  </a>
+
+  <script src="script.js"></script>
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</app-root>
+</body>
+</html>

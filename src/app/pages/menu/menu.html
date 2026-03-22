@@ -1,0 +1,943 @@
+<!-- ==================== BARRA DE SESIÓN ==================== -->
+<div class="menu-session-bar" id="menuSessionBar">
+  <div class="container menu-session-inner">
+
+    <!-- Sin sesión -->
+    <div class="msb-guest" id="msbGuest">
+      <div class="msb-guest-left">
+        <div class="msb-guest-icon">
+          <ion-icon name="restaurant-outline"></ion-icon>
+        </div>
+        <div class="msb-guest-text">
+          <span class="msb-guest-title">¿Visitaste Don Appetite?</span>
+          <span class="msb-guest-sub">Inicia sesión para calificar platillos y ver todas las reseñas</span>
+        </div>
+      </div>
+      <a routerLink="/reservaciones" class="msb-btn-login">
+        <span>Iniciar sesión</span>
+      </a>
+    </div>
+
+    <!-- Con sesión -->
+    <div class="msb-user" id="msbUser" style="display:none">
+      <div class="msb-user-info">
+        <ion-icon name="person-circle-outline"></ion-icon>
+        <span>Hola, <strong id="msbNombre"></strong></span>
+        <span class="msb-badge" id="msbBadge"></span>
+      </div>
+      <div class="msb-user-actions">
+        <a routerLink="/admin" class="msb-btn-admin" id="msbBtnAdmin" style="display:none">
+          <ion-icon name="settings-outline"></ion-icon>
+          Administrar
+        </a>
+        <a routerLink="/reservaciones" class="msb-btn-reservar">
+          <ion-icon name="calendar-outline"></ion-icon>
+          Reservar mesa
+        </a>
+        <button class="msb-btn-logout" id="msbBtnLogout">
+          <ion-icon name="log-out-outline"></ion-icon>
+          Cerrar sesión
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ==================== HERO ==================== -->
+<header class="menu-hero">
+  <div class="container">
+    <a routerLink="/inicio" class="back-link">Volver al inicio</a>
+    <p class="menu-hero-eyebrow">Córdoba, Veracruz</p>
+    <h1>Menú<br>Don Appetite</h1>
+    <div class="menu-hero-divider"><span></span></div>
+    <p>Ingredientes frescos, recetas de autor y la calidez de siempre.<br>Martes a domingo · 9:00 a.m. – 11:30 p.m. · Lunes cerrado</p>
+  </div>
+</header>
+
+<nav class="category-nav" aria-label="Categorías del menú">
+  <div class="container">
+    <button class="cat-tab active" data-target="ensaladas">Ensaladas</button>
+    <button class="cat-tab" data-target="pizzas">Pizzas</button>
+    <button class="cat-tab" data-target="baguettes">Baguettes</button>
+    <button class="cat-tab" data-target="pastas">Pastas</button>
+    <button class="cat-tab" data-target="hamburguesas">Hamburguesas</button>
+    <button class="cat-tab" data-target="postres">Postres</button>
+    <button class="cat-tab" data-target="bebidas-frias">Bebidas Frías</button>
+    <button class="cat-tab" data-target="bebidas-calientes">Café</button>
+    <button class="cat-tab" data-target="desayunos">Desayunos</button>
+    <button class="cat-tab" data-target="resenas">⭐ Reseñas</button>
+    <a href="#top" class="cat-tab cat-tab--top" aria-label="Volver al inicio de la página">↑ Inicio</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ==================== ENSALADAS ==================== -->
+  <section class="menu-section" id="ensaladas">
+    <div class="container">
+      <div class="menu-section-header">
+        <div class="left">
+          <p class="section-subtitle">Frescas y nutritivas</p>
+          <h2 class="category-title">Ensaladas</h2>
+          <p class="category-desc">Mezclas de temporada con aderezos artesanales de la casa.</p>
+        </div>
+        <div class="count">01</div>
+      </div>
+      <div class="dishes-grid">
+        <div class="dish-card featured">
+          <div class="featured-badge">★ Favorita</div>
+          <div class="dish-img">
+            <img src="https://images.rappi.com.mx/products/b331cf36-a59f-40fd-af01-d0a73e4c07e6.jpeg?d=300x300&e=webp" alt="El Jardín de la Reina" loading="lazy">
+          </div>
+          <div class="dish-body">
+            <div>
+              <h3 class="dish-name">El Jardín de la Reina</h3>
+              <p class="dish-desc">Mix de lechuga de temporada, fresas, blueberry, moras, vinagreta de vainilla, arándano, nuez garapiñada, queso de cabra, espirales de betabel y gel de pimienta.</p>
+            </div>
+            <div class="dish-footer">
+              <span class="dish-price">$129</span>
+              <span class="dish-tag popular">Popular</span>
+            </div>
+          </div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-img">
+            <img src="https://images.rappi.com.mx/products/f0a90acc-8fda-4ecd-96a2-e703c1ad95a4.png?d=300x300&e=webp" alt="Ensalada Griega" loading="lazy">
+          </div>
+          <div class="dish-body">
+            <div>
+              <h3 class="dish-name">Griega</h3>
+              <p class="dish-desc">Mix de lechuga, cebolla morada, jitomate, almendra, dátil, aceituna negra, queso feta, pepino, aderezo de pepino, menta y yogur natural.</p>
+            </div>
+            <div class="dish-footer">
+              <span class="dish-price">$119</span>
+              <span class="dish-tag veggie">Vegetariana</span>
+            </div>
+          </div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-img">
+            <img src="https://images.rappi.com.mx/products/cde3783f-6e85-40bb-a9f0-0ae7abb9f441.png?d=300x300&e=webp" alt="Ensalada César" loading="lazy">
+          </div>
+          <div class="dish-body">
+            <div>
+              <h3 class="dish-name">César</h3>
+              <p class="dish-desc">Lechuga romana, crutones artesanales, aderezo clásico de anchoas y pechuga de pollo al grill.</p>
+            </div>
+            <div class="dish-footer">
+              <span class="dish-price">$100</span>
+            </div>
+          </div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-img">
+            <img src="https://images.rappi.com.mx/products/gp_armables_otra_arma_tu_ensalada.png?d=300x300&e=webp" alt="Ensalada Tropical" loading="lazy">
+          </div>
+          <div class="dish-body">
+            <div>
+              <h3 class="dish-name">Tropical</h3>
+              <p class="dish-desc">Camarón fresco, aguacate, naranja rebanada, zanahoria rallada y aderezo de maracuyá.</p>
+            </div>
+            <div class="dish-footer">
+              <span class="dish-price">$169</span>
+              <span class="dish-tag popular">Especial</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PIZZAS ==================== -->
+  <section class="menu-section" id="pizzas">
+    <div class="container">
+      <div class="menu-section-header">
+        <div class="left">
+          <p class="section-subtitle">Masa artesanal · 8 rebanadas</p>
+          <h2 class="category-title">Pizzas Artesanales</h2>
+          <p class="category-desc">Masa de harina artesanal horneada al momento.</p>
+        </div>
+        <div class="count">02</div>
+      </div>
+      <div class="dishes-grid">
+        <div class="dish-card featured">
+          <div class="featured-badge">★ Especial de la Casa</div>
+          <div class="dish-img">
+            <img src="https://images.rappi.com.mx/products/a98892e8-e2da-4427-b9d0-236ae9b0adbb.png?d=300x300&e=webp" alt="Pizza Mexicana" loading="lazy">
+          </div>
+          <div class="dish-body">
+            <div>
+              <h3 class="dish-name">Pizza Mexicana</h3>
+              <p class="dish-desc">Salsa italiana, queso gouda, chorizo artesanal, cebolla morada y jalapeño fresco. La más pedida de la casa.</p>
+            </div>
+            <div class="dish-footer">
+              <span class="dish-price">$210</span>
+              <span class="dish-tag popular">Popular</span>
+            </div>
+          </div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-img">
+            <img src="https://images.rappi.com.mx/products/f0fdaf1b-df17-4e6c-9948-d9bc033a44ce.png?d=300x300&e=webp" alt="Pizza 3 Quesos" loading="lazy">
+          </div>
+          <div class="dish-body">
+            <div>
+              <h3 class="dish-name">Pizza 3 Quesos</h3>
+              <p class="dish-desc">Masa artesanal con salsa de tomate y mezcla exclusiva de quesos de la casa.</p>
+            </div>
+            <div class="dish-footer">
+              <span class="dish-price">$230</span>
+              <span class="dish-tag veggie">Vegetariana</span>
+            </div>
+          </div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-img">
+            <img src="https://images.rappi.com.mx/products/e03a1874-47a4-4a8f-b6b9-f82f9b42fade.png?d=300x300&e=webp" alt="Pizza Champiñones con Jamón" loading="lazy">
+          </div>
+          <div class="dish-body">
+            <div>
+              <h3 class="dish-name">Champiñones con Jamón</h3>
+              <p class="dish-desc">Salsa de tomate, queso mozzarella, champiñones frescos y jamón premium.</p>
+            </div>
+            <div class="dish-footer">
+              <span class="dish-price">$250</span>
+            </div>
+          </div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-img">
+            <img src="https://images.rappi.com.mx/products/e86da2a3-4384-4088-960f-b9b0f072bd92.png?d=300x300&e=webp" alt="Pizza Hawaiana" loading="lazy">
+          </div>
+          <div class="dish-body">
+            <div>
+              <h3 class="dish-name">Hawaiana</h3>
+              <p class="dish-desc">Salsa de tomate, queso mozzarella, piña y jamón en masa de harina artesanal.</p>
+            </div>
+            <div class="dish-footer">
+              <span class="dish-price">$203</span>
+            </div>
+          </div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-img">
+            <img src="https://images.rappi.com.mx/products/c75049b9-9ea6-4850-835f-d214ea116102.png?d=300x300&e=webp" alt="Pizza Pepperoni" loading="lazy">
+          </div>
+          <div class="dish-body">
+            <div>
+              <h3 class="dish-name">Pepperoni</h3>
+              <p class="dish-desc">Salsa de tomate, queso mozzarella y generosa capa de pepperoni.</p>
+            </div>
+            <div class="dish-footer">
+              <span class="dish-price">$190</span>
+              <span class="dish-tag popular">Clásica</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BAGUETTES Y PEPITOS ==================== -->
+  <section class="menu-section" id="baguettes">
+    <div class="container">
+      <div class="menu-section-header">
+        <div class="left">
+          <p class="section-subtitle">Pan artesanal</p>
+          <h2 class="category-title">Baguettes &amp; Pepitos</h2>
+          <p class="category-desc">Todos incluyen papas a la francesa donde se indica.</p>
+        </div>
+        <div class="count">03</div>
+      </div>
+      <div class="dishes-grid">
+        <div class="dish-card">
+          <div class="dish-img">
+            <img src="https://images.rappi.com.mx/products/d1cf98d9-14df-4e4a-9651-5783948449ae.png?d=300x300&e=webp" alt="Pepito de Arrachera" loading="lazy">
+          </div>
+          <div class="dish-body">
+            <div>
+              <h3 class="dish-name">Pepito de Arrachera</h3>
+              <p class="dish-desc">Carne arrachera, frijoles, aceite de ajo, aguacate y chile toreado. Incluye papas a la francesa.</p>
+            </div>
+            <div class="dish-footer">
+              <span class="dish-price">$129</span>
+              <span class="dish-tag popular">Popular</span>
+            </div>
+          </div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-img">
+            <img src="https://images.rappi.com.mx/products/gp_sandwich_baguet_cochinita.jpg?d=300x300&e=webp" alt="Pepito de Cochinita Pibil" loading="lazy">
+          </div>
+          <div class="dish-body">
+            <div>
+              <h3 class="dish-name">Pepito de Cochinita Pibil</h3>
+              <p class="dish-desc">Cochinita pibil de preparación tradicional con chile toreado.</p>
+            </div>
+            <div class="dish-footer">
+              <span class="dish-price">$129</span>
+            </div>
+          </div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-img">
+            <img src="https://images.rappi.com.mx/products/a00f0ee3-ca2d-4941-b2fb-aeea6055cbe6.png?d=300x300&e=webp" alt="Baguette Carnes Frías" loading="lazy">
+          </div>
+          <div class="dish-body">
+            <div>
+              <h3 class="dish-name">Baguette Carnes Frías</h3>
+              <p class="dish-desc">Pamplona, salami, jamón serrano, jitomate, lechuga, mayonesa, queso gouda y cebolla. Incluye papas.</p>
+            </div>
+            <div class="dish-footer">
+              <span class="dish-price">$120</span>
+            </div>
+          </div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-img">
+            <img src="https://images.rappi.com.mx/products/gp_sandwich_baguet_mexican_n.jpg?d=300x300&e=webp" alt="Baguette Mexicano" loading="lazy">
+          </div>
+          <div class="dish-body">
+            <div>
+              <h3 class="dish-name">Baguette Mexicano</h3>
+              <p class="dish-desc">Arrachera, jitomate, lechuga, cebolla, mayonesa de chipotle y queso gouda. Incluye papas.</p>
+            </div>
+            <div class="dish-footer">
+              <span class="dish-price">$120</span>
+            </div>
+          </div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-img">
+            <img src="https://images.rappi.com.mx/products/gp_sandwich_baguet_queso.jpg?d=300x300&e=webp" alt="Baguette de Quesos" loading="lazy">
+          </div>
+          <div class="dish-body">
+            <div>
+              <h3 class="dish-name">Baguette de Quesos</h3>
+              <p class="dish-desc">Queso gouda, parmesano y azul con lechuga, jitomate, cebolla, aceite de ajo y mayonesa.</p>
+            </div>
+            <div class="dish-footer">
+              <span class="dish-price">$149</span>
+              <span class="dish-tag veggie">Vegetariano</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PASTAS ==================== -->
+  <section class="menu-section" id="pastas">
+    <div class="container">
+      <div class="menu-section-header">
+        <div class="left">
+          <p class="section-subtitle">Receta de la casa · 250 gr</p>
+          <h2 class="category-title">Pastas</h2>
+          <p class="category-desc">Preparadas al momento con recetas italianas y sabores locales.</p>
+        </div>
+        <div class="count">04</div>
+      </div>
+      <div class="dishes-grid">
+        <div class="dish-card featured">
+          <div class="featured-badge">★ Recomendada</div>
+          <div class="dish-img">
+            <img src="https://images.rappi.com.mx/products/b944d42e-6501-4e69-98e7-74573083c86b.png?d=300x300&e=webp" alt="Pasta con Camarones" loading="lazy">
+          </div>
+          <div class="dish-body">
+            <div>
+              <h3 class="dish-name">Pasta de la Casa con Camarones</h3>
+              <p class="dish-desc">250 gr de pasta con camarones frescos, salsa bechamel, queso parmesano, ajonjolí negro y aceite de oliva.</p>
+            </div>
+            <div class="dish-footer">
+              <span class="dish-price">$169</span>
+              <span class="dish-tag popular">Popular</span>
+            </div>
+          </div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-img">
+            <img src="https://images.rappi.com.mx/products/0aca425c-2b1b-4721-a37c-569c87b32942.jpeg?d=300x300&e=webp" alt="Fettuccine Carbonara" loading="lazy">
+          </div>
+          <div class="dish-body">
+            <div>
+              <h3 class="dish-name">Fettuccine Carbonara</h3>
+              <p class="dish-desc">Fettuccine con salsa carbonara cremosa y huevo pochado al momento.</p>
+            </div>
+            <div class="dish-footer">
+              <span class="dish-price">$175</span>
+            </div>
+          </div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-img">
+            <img src="https://images.rappi.com.mx/products/06046778-b88d-4e9d-b8d0-12fa912c8a0c.png?d=300x300&e=webp" alt="Mac and Cheese" loading="lazy">
+          </div>
+          <div class="dish-body">
+            <div>
+              <h3 class="dish-name">Mac &amp; Cheese</h3>
+              <p class="dish-desc">Macarrones con queso, camarón y un toque de chipotle.</p>
+            </div>
+            <div class="dish-footer">
+              <span class="dish-price">$188</span>
+              <span class="dish-tag especial">Fusión</span>
+            </div>
+          </div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-img">
+            <img src="https://images.rappi.com.mx/products/c7a7e9f5-dd88-4a37-b1f8-b88228ef6391.jpeg?d=300x300&e=webp" alt="Pasta con Pollo" loading="lazy">
+          </div>
+          <div class="dish-body">
+            <div>
+              <h3 class="dish-name">Pasta de la Casa con Pollo</h3>
+              <p class="dish-desc">250 gr de pasta con pollo, salsa bechamel, queso parmesano, ajonjolí negro y aceite de oliva.</p>
+            </div>
+            <div class="dish-footer">
+              <span class="dish-price">$119</span>
+            </div>
+          </div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-img">
+            <img src="https://images.rappi.com.mx/products/3eabcd57-fb76-4cff-85f2-25b3eb49e294.jpeg?d=300x300&e=webp" alt="Pasta con Champiñones" loading="lazy">
+          </div>
+          <div class="dish-body">
+            <div>
+              <h3 class="dish-name">Pasta con Champiñones</h3>
+              <p class="dish-desc">250 gr de pasta con champiñones, salsa bechamel, queso parmesano, ajonjolí negro y aceite de oliva.</p>
+            </div>
+            <div class="dish-footer">
+              <span class="dish-price">$119</span>
+              <span class="dish-tag veggie">Vegetariana</span>
+            </div>
+          </div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-img">
+            <img src="https://images.rappi.com.mx/products/bc36bf72-f489-4e60-afbb-638a389ebda0.jpeg?d=300x300&e=webp" alt="Pasta al Aglio e Olio" loading="lazy">
+          </div>
+          <div class="dish-body">
+            <div>
+              <h3 class="dish-name">Pasta al Aglio e Olio</h3>
+              <p class="dish-desc">Receta italiana con aceite de oliva, ajo dorado y hojuelas de chile picante.</p>
+            </div>
+            <div class="dish-footer">
+              <span class="dish-price">$119</span>
+              <span class="dish-tag veggie">Vegetariana</span>
+            </div>
+          </div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-img">
+            <img src="https://images.rappi.com.mx/products/5982db56-914b-42d5-a418-7825748e12e3.png?d=300x300&e=webp" alt="Pasta al Burro" loading="lazy">
+          </div>
+          <div class="dish-body">
+            <div>
+              <h3 class="dish-name">Pasta al Burro</h3>
+              <p class="dish-desc">Pasta con mantequilla de calidad, sencilla y reconfortante.</p>
+            </div>
+            <div class="dish-footer"><span class="dish-price">$122</span></div>
+          </div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-img">
+            <img src="https://images.rappi.com.mx/products/f3c812aa-2bc1-43bf-a765-62be421a77b1.png?d=300x300&e=webp" alt="Pasta al Ajo" loading="lazy">
+          </div>
+          <div class="dish-body">
+            <div>
+              <h3 class="dish-name">Pasta al Ajo</h3>
+              <p class="dish-desc">Preparación de la casa con aceite de ajo y hierbas finas.</p>
+            </div>
+            <div class="dish-footer"><span class="dish-price">$120</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== HAMBURGUESAS ==================== -->
+  <section class="menu-section" id="hamburguesas">
+    <div class="container">
+      <div class="menu-section-header">
+        <div class="left">
+          <p class="section-subtitle">Incluyen refresco</p>
+          <h2 class="category-title">Hamburguesas</h2>
+          <p class="category-desc">Carnes de primera y salsas de autor en pan artesanal.</p>
+        </div>
+        <div class="count">05</div>
+      </div>
+      <div class="dishes-grid wide">
+        <div class="dish-card featured">
+          <div class="featured-badge">★ La Estrella</div>
+          <div class="dish-img">
+            <img src="https://images.rappi.com.mx/products/85d3af60-7380-41f6-b212-eed1e59b5535.png?d=300x300&e=webp" alt="Hamburguesa de Rib Eye" loading="lazy">
+          </div>
+          <div class="dish-body">
+            <div>
+              <h3 class="dish-name">Hamburguesa de Rib Eye</h3>
+              <p class="dish-desc">Rib eye de primera, queso provolone, cebolla caramelizada, lechuga, jitomate y cebolla. Incluye refresco de sabor.</p>
+            </div>
+            <div class="dish-footer">
+              <span class="dish-price">$189</span>
+              <span class="dish-tag popular">Popular</span>
+            </div>
+          </div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-img">
+            <img src="https://images.rappi.com.mx/products/8b0656b3-06c6-4fcc-914e-2d10b89dbec9.png?d=300x300&e=webp" alt="Hamburguesa Appetite" loading="lazy">
+          </div>
+          <div class="dish-body">
+            <div>
+              <h3 class="dish-name">Hamburguesa Appetite</h3>
+              <p class="dish-desc">Carne con marinado especial del chef, aderezo secreto, lechuga, jitomate y cebolla. Incluye refresco.</p>
+            </div>
+            <div class="dish-footer">
+              <span class="dish-price">$183</span>
+              <span class="dish-tag especial">Exclusiva</span>
+            </div>
+          </div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-img">
+            <img src="https://images.rappi.com.mx/products/gp_burger_burg_vegetarian_n.jpg?d=300x300&e=webp" alt="Hamburguesa Vegetariana" loading="lazy">
+          </div>
+          <div class="dish-body">
+            <div>
+              <h3 class="dish-name">Hamburguesa Vegetariana</h3>
+              <p class="dish-desc">Queso panela estilo mozzarella, aros de cebolla, jitomate, lechuga, aguacate y salsa especial. Incluye refresco.</p>
+            </div>
+            <div class="dish-footer">
+              <span class="dish-price">$135</span>
+              <span class="dish-tag veggie">Vegetariana</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== POSTRES ==================== -->
+  <section class="menu-section" id="postres">
+    <div class="container">
+      <div class="menu-section-header">
+        <div class="left">
+          <p class="section-subtitle">Rebanadas individuales</p>
+          <h2 class="category-title">Pasteles &amp; Postres</h2>
+          <p class="category-desc">El dulce final perfecto para tu visita.</p>
+        </div>
+        <div class="count">06</div>
+      </div>
+      <div class="desserts-grid">
+        <div class="dessert-card">
+          <div class="dessert-img">
+            <img src="https://images.rappi.com.mx/products/gp_desserts_otra_pastel_cajeta.jpg?d=300x300&e=webp" alt="Red Velvet" loading="lazy">
+          </div>
+          <div class="dessert-body">
+            <h3 class="dessert-name">Red Velvet</h3>
+            <p class="dessert-desc">Bizcocho red velvet con suave crema de queso.</p>
+            <span class="dessert-price">$95</span>
+          </div>
+        </div>
+        <div class="dessert-card">
+          <div class="dessert-img">
+            <img src="https://images.rappi.com.mx/products/a3815382-d397-4308-8265-f80cbf0f1458.png?d=300x300&e=webp" alt="Pastel de Chocolate" loading="lazy">
+          </div>
+          <div class="dessert-body">
+            <h3 class="dessert-name">Pastel de Chocolate</h3>
+            <p class="dessert-desc">Rebanada húmeda de pastel de chocolate oscuro.</p>
+            <span class="dessert-price">$95</span>
+          </div>
+        </div>
+        <div class="dessert-card">
+          <div class="dessert-img">
+            <img src="https://images.rappi.com.mx/products/gp_desserts_otra_pastel_cajeta.jpg?d=300x300&e=webp" alt="Pastel de Cajeta" loading="lazy">
+          </div>
+          <div class="dessert-body">
+            <h3 class="dessert-name">Pastel de Cajeta</h3>
+            <p class="dessert-desc">Suave bizcocho bañado en cajeta artesanal.</p>
+            <span class="dessert-price">$95</span>
+          </div>
+        </div>
+        <div class="dessert-card">
+          <div class="dessert-img">
+            <img src="https://images.rappi.com.mx/products/b10bf0b5-eef1-4c8c-8c22-4f3905227917.jpeg?d=300x300&e=webp" alt="Pastel de Piñón" loading="lazy">
+          </div>
+          <div class="dessert-body">
+            <h3 class="dessert-name">Pastel de Piñón</h3>
+            <p class="dessert-desc">Tarta individual con piñones tostados.</p>
+            <span class="dessert-price">$95</span>
+          </div>
+        </div>
+        <div class="dessert-card">
+          <div class="dessert-img">
+            <img src="https://images.rappi.com.mx/products/gp_desserts_otra_pay_de_platano_n.jpg?d=300x300&e=webp" alt="Pay de Plátano" loading="lazy">
+          </div>
+          <div class="dessert-body">
+            <h3 class="dessert-name">Pay de Plátano</h3>
+            <p class="dessert-desc">Rebanada de pay frío de plátano con crema.</p>
+            <span class="dessert-price">$91</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BEBIDAS FRÍAS ==================== -->
+  <section class="menu-section" id="bebidas-frias">
+    <div class="container">
+      <div class="menu-section-header">
+        <div class="left">
+          <p class="section-subtitle">500 ml · Frías y cremosas</p>
+          <h2 class="category-title">Bebidas Frías</h2>
+          <p class="category-desc">Frappés y malteadas preparados al momento.</p>
+        </div>
+        <div class="count">07</div>
+      </div>
+      <div class="drinks-grid">
+        <div class="drink-card">
+          <div class="drink-img">
+            <img src="https://images.rappi.com.mx/products/gp_coffee_otra_frappe_mazapan_n.jpg?d=300x300&e=webp" alt="Malteada" loading="lazy">
+          </div>
+          <div class="drink-body">
+            <h3 class="drink-name">Malteada</h3>
+            <p class="drink-vol">500 ml · Sabor a elegir</p>
+            <p class="drink-desc">Cremosa malteada con el sabor que prefieras.</p>
+            <span class="drink-price">$95</span>
+          </div>
+        </div>
+        <div class="drink-card">
+          <div class="drink-img">
+            <img src="https://images.rappi.com.mx/products/2113490885-1668710682012.jpg?d=300x300&e=webp" alt="Frappé de Ferrero" loading="lazy">
+          </div>
+          <div class="drink-body">
+            <h3 class="drink-name">Frappé de Ferrero</h3>
+            <p class="drink-vol">500 ml</p>
+            <p class="drink-desc">Sabor chocolate Ferrero Rocher, cremoso e indulgente.</p>
+            <span class="drink-price">$94</span>
+          </div>
+        </div>
+        <div class="drink-card">
+          <div class="drink-img">
+            <img src="https://images.rappi.com.mx/products/c2d36cfc-2a2c-45d7-b0b9-17d69c629e7a.jpeg?d=300x300&e=webp" alt="Frappé de Fresa" loading="lazy">
+          </div>
+          <div class="drink-body">
+            <h3 class="drink-name">Frappé de Fresa</h3>
+            <p class="drink-vol">500 ml</p>
+            <p class="drink-desc">Frappé frío con fresa natural.</p>
+            <span class="drink-price">$88</span>
+          </div>
+        </div>
+        <div class="drink-card">
+          <div class="drink-img">
+            <img src="https://images.rappi.com.mx/products/df261bc6-f1ec-4aa8-8d95-938f9981bb79.jpeg?d=300x300&e=webp" alt="Frappé Frutos Rojos" loading="lazy">
+          </div>
+          <div class="drink-body">
+            <h3 class="drink-name">Frappé Frutos Rojos</h3>
+            <p class="drink-vol">500 ml</p>
+            <p class="drink-desc">Mezcla de frutos rojos en frappé helado.</p>
+            <span class="drink-price">$88</span>
+          </div>
+        </div>
+        <div class="drink-card">
+          <div class="drink-img">
+            <img src="https://images.rappi.com.mx/products/c764c943-f298-47b3-a369-96fc2be0db44.png?d=300x300&e=webp" alt="Frappé de Oreo" loading="lazy">
+          </div>
+          <div class="drink-body">
+            <h3 class="drink-name">Frappé de Oreo</h3>
+            <p class="drink-vol">500 ml</p>
+            <p class="drink-desc">Galleta Oreo triturada en frappé cremoso.</p>
+            <span class="drink-price">$81</span>
+          </div>
+        </div>
+        <div class="drink-card">
+          <div class="drink-img">
+            <img src="https://images.rappi.com.mx/products/c6fb2c98-5dc4-45ba-9fbf-288e1ab4f26f.png?d=300x300&e=webp" alt="Frappé de Chocolate" loading="lazy">
+          </div>
+          <div class="drink-body">
+            <h3 class="drink-name">Frappé de Chocolate</h3>
+            <p class="drink-vol">500 ml</p>
+            <p class="drink-desc">Frappé con intenso sabor a chocolate.</p>
+            <span class="drink-price">$79</span>
+          </div>
+        </div>
+        <div class="drink-card">
+          <div class="drink-img">
+            <img src="https://images.rappi.com.mx/products/gp_coffee_otra_frappe_n.jpg?d=300x300&e=webp" alt="Frappé de Cajeta" loading="lazy">
+          </div>
+          <div class="drink-body">
+            <h3 class="drink-name">Frappé de Cajeta</h3>
+            <p class="drink-vol">500 ml</p>
+            <p class="drink-desc">Dulce sabor a cajeta en frappé frío.</p>
+            <span class="drink-price">$79</span>
+          </div>
+        </div>
+        <div class="drink-card">
+          <div class="drink-img">
+            <img src="https://images.rappi.com.mx/products/2113490876-1668710682012.jpg?d=300x300&e=webp" alt="Frappé Matcha" loading="lazy">
+          </div>
+          <div class="drink-body">
+            <h3 class="drink-name">Frappé Matcha</h3>
+            <p class="drink-vol">500 ml</p>
+            <p class="drink-desc">Frappé suave con té matcha japonés.</p>
+            <span class="drink-price">$79</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BEBIDAS CALIENTES ==================== -->
+  <section class="menu-section" id="bebidas-calientes">
+    <div class="container">
+      <div class="menu-section-header">
+        <div class="left">
+          <p class="section-subtitle">Máquina de espresso</p>
+          <h2 class="category-title">Café &amp; Bebidas Calientes</h2>
+          <p class="category-desc">Granos seleccionados procesados en máquina de espresso.</p>
+        </div>
+        <div class="count">08</div>
+      </div>
+      <div class="drinks-grid">
+        <div class="drink-card">
+          <div class="drink-img">
+            <img src="https://images.rappi.com.mx/products/gp_coffee_otra_americano_n.jpg?d=300x300&e=webp" alt="Café Americano" loading="lazy">
+          </div>
+          <div class="drink-body">
+            <h3 class="drink-name">Café Americano</h3>
+            <p class="drink-vol">200 ml</p>
+            <p class="drink-desc">Procesado en máquina de espresso, suave y aromático.</p>
+            <span class="drink-price">$41</span>
+          </div>
+        </div>
+        <div class="drink-card">
+          <div class="drink-img">
+            <img src="https://images.rappi.com.mx/products/gp_coffee_otra_espresso_n.jpg?d=300x300&e=webp" alt="Espresso" loading="lazy">
+          </div>
+          <div class="drink-body">
+            <h3 class="drink-name">Espresso</h3>
+            <p class="drink-vol">100 ml · Doble carga</p>
+            <p class="drink-desc">Concentrado con doble carga de café, intenso y corto.</p>
+            <span class="drink-price">$40</span>
+          </div>
+        </div>
+        <div class="drink-card">
+          <div class="drink-img">
+            <img src="https://images.rappi.com.mx/products/gp_coffee_otra_cappuccino_n.jpg?d=300x300&e=webp" alt="Cappuccino" loading="lazy">
+          </div>
+          <div class="drink-body">
+            <h3 class="drink-name">Cappuccino</h3>
+            <p class="drink-vol">200 ml</p>
+            <p class="drink-desc">Espresso con leche entera vaporizada y espuma cremosa.</p>
+            <span class="drink-price">$52</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DESAYUNOS ==================== -->
+  <section class="menu-section" id="desayunos">
+    <div class="container">
+      <div class="menu-section-header">
+        <div class="left">
+          <p class="section-subtitle">9:00 a.m. – 12:00 p.m.</p>
+          <h2 class="category-title">Desayunos</h2>
+          <p class="category-desc">Combos completos para empezar el día con todo.</p>
+        </div>
+        <div class="count">09</div>
+      </div>
+      <div class="dishes-grid">
+        <div class="dish-card featured">
+          <div class="featured-badge">★ Combo Completo</div>
+          <div class="dish-img">
+            <img src="https://images.rappi.com.mx/products/ca3e5fe5-3165-4d78-bff7-55f86c167a3a.jpeg?d=300x300&e=webp" alt="Combo Chilaquiles" loading="lazy">
+          </div>
+          <div class="dish-body">
+            <div>
+              <h3 class="dish-name">Combo Chilaquiles</h3>
+              <p class="dish-desc">Chilaquiles tradicionales preparados en casa, acompañados de café americano, una pieza de pan y jugo natural.</p>
+            </div>
+            <div class="dish-footer">
+              <span class="dish-price">$195</span>
+              <span class="dish-tag popular">Desayuno del Día</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== RESEÑAS ==================== -->
+  <section class="menu-section reviews-section" id="resenas">
+    <div class="container">
+
+      <div class="menu-section-header">
+        <div class="left">
+          <p class="section-subtitle">Opiniones</p>
+          <h2 class="category-title">Reseñas de clientes</h2>
+          <p class="category-desc">Comparte tu experiencia y ayuda a otros comensales.</p>
+        </div>
+        <div class="count">★</div>
+      </div>
+
+      <div class="reviews-summary" id="reviewsSummary">
+        <div class="reviews-avg">
+          <span class="reviews-avg-num" id="reviewsAvgNum">—</span>
+          <div class="reviews-avg-stars" id="reviewsAvgStars"></div>
+          <span class="reviews-avg-label" id="reviewsAvgLabel">Sin reseñas aún</span>
+        </div>
+        <div class="reviews-bars" id="reviewsBars"></div>
+      </div>
+
+      <div class="reviews-form-wrap" id="reviewsFormWrap" style="display:none">
+        <h3 class="reviews-form-title">Deja tu reseña</h3>
+        <form class="reviews-form" id="reviewsForm" novalidate>
+          <div class="reviews-field">
+            <label for="reviewPlato">¿Qué platillo probaste?</label>
+            <select id="reviewPlato" required>
+              <option value="">Selecciona un platillo…</option>
+              <optgroup label="Ensaladas">
+                <option>El Jardín de la Reina</option>
+                <option>Ensalada Griega</option>
+                <option>Ensalada César</option>
+                <option>Ensalada Tropical</option>
+              </optgroup>
+              <optgroup label="Pizzas">
+                <option>Pizza Mexicana</option>
+                <option>Pizza 3 Quesos</option>
+                <option>Pizza Champiñones con Jamón</option>
+                <option>Pizza Hawaiana</option>
+                <option>Pizza Pepperoni</option>
+              </optgroup>
+              <optgroup label="Baguettes & Pepitos">
+                <option>Pepito de Arrachera</option>
+                <option>Pepito de Cochinita Pibil</option>
+                <option>Baguette Carnes Frías</option>
+                <option>Baguette Mexicano</option>
+                <option>Baguette de Quesos</option>
+              </optgroup>
+              <optgroup label="Pastas">
+                <option>Pasta Casa con Camarones</option>
+                <option>Fettuccine Carbonara</option>
+                <option>Mac & Cheese</option>
+                <option>Pasta con Pollo</option>
+                <option>Pasta con Champiñones</option>
+                <option>Pasta al Aglio e Olio</option>
+                <option>Pasta al Burro</option>
+                <option>Pasta al Ajo</option>
+              </optgroup>
+              <optgroup label="Hamburguesas">
+                <option>Hamburguesa Rib Eye</option>
+                <option>Hamburguesa Appetite</option>
+                <option>Hamburguesa Vegetariana</option>
+              </optgroup>
+              <optgroup label="Postres">
+                <option>Pastel Red Velvet</option>
+                <option>Pastel de Chocolate</option>
+                <option>Pastel de Cajeta</option>
+                <option>Pastel de Piñón</option>
+                <option>Pay de Plátano</option>
+              </optgroup>
+              <optgroup label="Bebidas">
+                <option>Frappé de Ferrero</option>
+                <option>Frappé de Fresa</option>
+                <option>Frappé de Oreo</option>
+                <option>Café Americano</option>
+                <option>Cappuccino</option>
+                <option>Malteada</option>
+              </optgroup>
+              <optgroup label="Desayunos">
+                <option>Combo Chilaquiles</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="reviews-field">
+            <label>Calificación</label>
+            <div class="star-picker" id="starPicker" role="radiogroup">
+              <button type="button" class="star-btn" data-value="1">★</button>
+              <button type="button" class="star-btn" data-value="2">★</button>
+              <button type="button" class="star-btn" data-value="3">★</button>
+              <button type="button" class="star-btn" data-value="4">★</button>
+              <button type="button" class="star-btn" data-value="5">★</button>
+            </div>
+            <input type="hidden" id="reviewStars" value="0">
+            <span class="star-label" id="starLabel">Selecciona una calificación</span>
+          </div>
+
+          <div class="reviews-field">
+            <label for="reviewComentario">Tu comentario <span class="field-optional">(opcional)</span></label>
+            <textarea id="reviewComentario" placeholder="Cuéntanos tu experiencia…" maxlength="300" rows="3"></textarea>
+            <span class="char-count" id="charCount">0 / 300</span>
+          </div>
+
+          <div class="reviews-form-error" id="reviewsFormError"></div>
+
+          <button type="submit" class="reviews-submit-btn" id="reviewsSubmitBtn">
+            <span>Publicar reseña</span>
+            <ion-icon name="send-outline"></ion-icon>
+          </button>
+        </form>
+      </div>
+
+      <div class="reviews-list-header" id="reviewsListHeader" style="display:none">
+        <h3 class="reviews-list-title">Todas las reseñas</h3>
+        <div class="reviews-filters">
+          <button class="reviews-filter active" data-filter="all">Todas</button>
+          <button class="reviews-filter" data-filter="5">★★★★★</button>
+          <button class="reviews-filter" data-filter="4">★★★★</button>
+          <button class="reviews-filter" data-filter="3">★★★</button>
+          <button class="reviews-filter" data-filter="1-2">1-2 ★</button>
+        </div>
+      </div>
+
+      <div class="reviews-loading" id="reviewsLoading">
+        <div class="reviews-spinner"></div>
+        <span>Cargando reseñas…</span>
+      </div>
+
+      <div class="reviews-list" id="reviewsList"></div>
+
+      <div class="reviews-veil" id="reviewsVeil" style="display:none">
+        <div class="rv-inner">
+          <div class="rv-divider"><span></span><span class="rv-diamond"></span><span></span></div>
+          <p class="rv-eyebrow">Don Appetite · Reseñas</p>
+          <p class="rv-title">Las reseñas son exclusivas<br>para miembros</p>
+          <p class="rv-sub">Inicia sesión para leer lo que otros comensales opinan y comparte tu propia experiencia.</p>
+          <div class="rv-stars" aria-hidden="true">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <a routerLink="/reservaciones" class="rv-btn">
+            <span class="rv-btn-text">Iniciar sesión para ver y opinar</span>
+          </a>
+          <p class="rv-hint">¿Sin cuenta? <a routerLink="/reservaciones" class="rv-hint-link">Regístrate gratis →</a></p>
+        </div>
+      </div>
+
+      <div class="reviews-empty" id="reviewsEmpty" style="display:none">
+        <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
+        <p>Aún no hay reseñas. ¡Sé el primero!</p>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="menu-footer">
+  <div class="container">
+    <p class="logo-text">Don Appetite</p>
+    <div class="footer-divider"><span></span></div>
+    <address>C. 22-A 903, San Jose, 94560 Córdoba, Ver.</address>
+    <p>Martes a domingo · 9:00 a.m. – 11:30 p.m. &nbsp;|&nbsp; Lunes cerrado</p>
+    <a href="tel:+522717025876" class="tel">271 702 5876</a>
+  </div>
+</footer>
+
+<!-- ==================== BOTÓN SUBIR ==================== -->
+<a href="#top" class="back-top-btn" aria-label="Volver arriba" data-back-top-btn>
+  <ion-icon name="chevron-up" aria-hidden="true"></ion-icon>
+</a>
